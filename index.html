@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="maison">
+  <title>Boggi Perfumes — Catálogo Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:ital,wght@0,200..700;1,300..500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and warm espresso-brown surfaces (Maison) */
+      --background: #15110e;
+      --surface-container-low: #1f1915;
+      --surface-container: #2a231d;
+      --surface-container-high: #352c25;
+
+      /* Type */
+      --on-surface: #f1ebe1;
+      --on-surface-variant: #b3a693;
+
+      /* Rules */
+      --outline: #665943;
+      --outline-variant: #544937;
+
+      /* Accents */
+      --primary: #f1ebe1;
+      --on-primary: #15110e;
+      --primary-container: #2e271d;
+      --on-primary-container: #f1ebe1;
+      --secondary: #9a8a77;
+      --tertiary: #c9b083;
+      --error: #e08a7e;
+      --on-error: #15110e;
+
+      /* Semantic */
+      --positive: #a6b895;
+      --warning: #d8b57d;
+      --focus: #f1ebe1;
+
+      /* Data & bottle illustration palette tokens */
+      --data-1: #c9b083;
+      --data-2: #f1ebe1;
+      --data-3: #b98676;
+      --data-4: #7f97a0;
+      --data-context: #6e6256;
+
+      --bottle-amber: #9b6b3c;
+      --bottle-cognac: #6e4425;
+      --bottle-espresso: #261c16;
+      --bottle-gold: #c9a667;
+      --bottle-champagne: #dec79b;
+      --bottle-turquoise: #3d8e8c;
+      --bottle-crimson: #8f2d2c;
+      --bottle-cobalt: #294c7a;
+      --bottle-emerald: #285b4b;
+      --bottle-plum: #593549;
+      --bottle-ivory: #e6ddd0;
+      --bottle-smoke: #4a4542;
+      --bottle-mandarin: #b9602a;
+      --bottle-highlight: rgba(241, 235, 225, 0.22);
+      --bottle-shadow: rgba(12, 9, 7, 0.65);
+
+      /* Fonts */
+      --font-headline: 'Italiana', serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+
+      /* Type scale (Dashboard / Catalog density) */
+      --display-size: clamp(2.4rem, 1.5rem + 3.2vw, 4.1rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline);
+      --hairline-soft: 1px solid var(--outline-variant);
+      --tracking-mast: 0.44em;
+      --tracking-label: 0.2em;
+      --tracking-button: 0.18em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead */
+    .masthead {
+      text-align: center;
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--hairline-soft);
+    }
+
+    .mast-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-mast);
+      color: var(--tertiary);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin: 0 auto var(--space-xl);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.04;
+      letter-spacing: 0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subline {
+      margin: var(--space-md) auto 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--tertiary);
+    }
+
+    .lede {
+      margin: var(--space-lg) auto 0;
+      max-width: 56ch;
+      font-weight: 300;
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+
+    .mast-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    /* Hairline-topped KPI figures */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .figure {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      text-align: center;
+      background: transparent;
+    }
+
+    .figure .label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure .value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .figure .caption {
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--tertiary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-button);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--tertiary);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+      padding: 0 var(--space-md);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-size: 0.72rem;
+    }
+
+    .btn[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Workspace split: Catalog (left) + Shopping Bag / WhatsApp Order (right) */
+    .catalog-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Mobile cart quick bar */
+    .mobile-cart-bar {
+      display: none;
+      background-color: var(--surface-container);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-md);
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Filter bar */
+    .controls-panel {
+      border-top: var(--hairline);
+      border-bottom: var(--hairline-soft);
+      padding: var(--space-lg) 0;
+      margin-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.4fr) minmax(180px, 1fr) minmax(180px, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--secondary);
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline);
+      color: var(--on-surface);
+      padding: 0 var(--space-md);
+      font-size: 0.9375rem;
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .field-select {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    .field-input::placeholder {
+      color: var(--secondary);
+      opacity: 0.8;
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      outline: none;
+      border-color: var(--tertiary);
+      background-color: var(--surface-container);
+    }
+
+    .filter-chips-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-chip {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-chip:hover {
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .filter-chip.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .results-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--tertiary);
+    }
+
+    /* Product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(265px, 100%), 1fr));
+      gap: var(--space-xl) var(--space-lg);
+    }
+
+    .product-card {
+      container-type: inline-size;
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background-color: transparent;
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+
+    .product-card:hover {
+      border-top-color: var(--tertiary);
+    }
+
+    .card-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--tertiary);
+    }
+
+    .stock-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--positive);
+    }
+
+    .stock-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--positive);
+      display: inline-block;
+    }
+
+    /* 3:4 Portrait Editorial Frame matching source proportions */
+    .bottle-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: var(--surface-container-low);
+      border: var(--hairline-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: var(--space-md);
+    }
+
+    .bottle-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .universe-corner {
+      position: absolute;
+      left: var(--space-sm);
+      bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--secondary);
+      background-color: var(--background);
+      border: var(--hairline-soft);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 auto;
+    }
+
+    .product-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.42rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .product-detail {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .product-notes {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: var(--space-sm);
+      margin-top: auto;
+      border-top: var(--hairline-soft);
+    }
+
+    .price-caption {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--secondary);
+    }
+
+    .price-value {
+      font-family: var(--font-headline);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .qty-stepper {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+      align-items: center;
+      border: 1px solid var(--tertiary);
+      background-color: var(--primary-container);
+      min-height: 44px;
+    }
+
+    .qty-btn {
+      min-height: 42px;
+      background: transparent;
+      border: none;
+      color: var(--on-surface);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .qty-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .qty-readout {
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Shopping Bag & WhatsApp Order Panel */
+    .cart-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      position: sticky;
+      top: var(--space-lg);
+    }
+
+    .cart-header {
+      border-bottom: var(--hairline-soft);
+      padding-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .cart-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .cart-count-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--tertiary);
+    }
+
+    .cart-empty {
+      padding: var(--space-lg) 0;
+      border-bottom: var(--hairline-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .cart-empty p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-weight: 300;
+    }
+
+    .cart-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      border-bottom: var(--hairline-soft);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .cart-item-name {
+      font-weight: 400;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .cart-item-remove {
+      background: transparent;
+      border: none;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      min-height: 28px;
+    }
+
+    .cart-item-remove:hover {
+      color: var(--error);
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mini-stepper {
+      display: inline-grid;
+      grid-template-columns: 32px 34px 32px;
+      align-items: center;
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+    }
+
+    .mini-stepper button {
+      height: 32px;
+      background: transparent;
+      border: none;
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .mini-stepper button:hover {
+      background-color: var(--surface-container);
+    }
+
+    .mini-stepper span {
+      text-align: center;
+      font-size: 0.85rem;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .cart-item-subtotal {
+      font-family: var(--font-body);
+      font-weight: 400;
+      color: var(--tertiary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .cart-customer-fields {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .cart-summary {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline-soft);
+    }
+
+    .summary-total .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--tertiary);
+    }
+
+    .summary-total .amount {
+      font-family: var(--font-headline);
+      font-size: 1.9rem;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .wa-preview-box {
+      background-color: var(--background);
+      border: var(--hairline-soft);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .wa-preview-text {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .cart-actions {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .inline-status {
+      font-size: 0.85rem;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--positive);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      display: none;
+    }
+
+    .inline-status.is-visible {
+      display: block;
+    }
+
+    /* Quick consultation banner */
+    .consult-banner {
+      background-color: var(--surface-container);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline-soft);
+      padding: var(--space-lg);
+      display: none;
+      gap: var(--space-md);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .consult-banner.is-visible {
+      display: flex;
+    }
+
+    .consult-copy {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 64ch;
+    }
+
+    .consult-copy p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Empty filter state */
+    .empty-catalog {
+      border-top: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .empty-catalog.is-visible {
+      display: flex;
+    }
+
+    /* Editorial Footer */
+    .editorial-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-2xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    .footer-note {
+      max-width: 56ch;
+      color: var(--on-surface-variant);
+      font-weight: 300;
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .footer-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--secondary);
+    }
+
+    @media (max-width: 1024px) {
+      .catalog-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cart-panel {
+        position: static;
+      }
+      .mobile-cart-bar {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .controls-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .mast-kicker {
+        letter-spacing: 0.24em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Editorial Masthead -->
+    <header class="masthead">
+      <p class="mast-kicker">BOGGI PERFUMES · EDICIÓN AL PÚBLICO · WHATSAPP +54 9 11 5868-2140</p>
+      <h1 class="title">Boggi Perfumes — Catálogo Editorial</h1>
+      <p class="subline">30 FRAGANCIAS ORIGINALES DISPONIBLES · NICHO, DISEÑADOR Y PERFUMERÍA ÁRABE</p>
+      <p class="lede">
+        Selección curada de alta perfumería con presentación original y precios finales al público. Elegí tus fragancias, armá tu selección en el carrito y enviá tu pedido directamente por WhatsApp con el detalle y total calculados al instante.
+      </p>
+      <div class="mast-actions">
+        <a id="header-wa-direct" class="btn btn-primary" href="whatsapp://send?phone=5491158682140&text=Hola%20Boggi%20Perfumes%2C%20quiero%20consultar%20por%20el%20cat%C3%A1logo%20de%20fragancias%20al%20p%C3%BAblico.">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          Contactar por WhatsApp
+        </a>
+        <a class="btn btn-secondary" href="#seccion-carrito">
+          Ir a mi pedido (<span id="header-cart-count">0</span>)
+        </a>
+      </div>
+    </header>
+
+    <!-- Summary Figures -->
+    <section class="kpi-grid" aria-label="Resumen del catálogo">
+      <div class="figure">
+        <span class="label">Disponibilidad inmediata</span>
+        <div class="value">30</div>
+        <div class="caption">Fragancias en catálogo</div>
+      </div>
+      <div class="figure">
+        <span class="label">Casas seleccionadas</span>
+        <div class="value">14</div>
+        <div class="caption">Nicho, diseñador y árabe</div>
+      </div>
+      <div class="figure">
+        <span class="label">Precios al público</span>
+        <div class="value">$ 55.000 – $ 450.000</div>
+        <div class="caption">Valores vigentes finales</div>
+      </div>
+      <div class="figure">
+        <span class="label">Pedido directo</span>
+        <div class="value">+54 9 11 5868-2140</div>
+        <div class="caption">Atención por WhatsApp</div>
+      </div>
+    </section>
+
+    <!-- Mobile Quick Cart Anchor Bar -->
+    <div class="mobile-cart-bar" id="mobile-cart-bar">
+      <div>
+        <span class="field-label">Tu selección</span>
+        <div id="mobile-cart-summary" style="font-size: 0.95rem; color: var(--on-surface);">0 fragancias · $ 0</div>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#seccion-carrito">Ver pedido</a>
+    </div>
+
+    <!-- Quick WhatsApp Consult Feedback Banner (when clicking Consultar on any product) -->
+    <section class="consult-banner" id="consult-banner" aria-live="polite">
+      <div class="consult-copy">
+        <span class="field-label" style="color: var(--tertiary);">Consulta directa preparada para WhatsApp (+54 9 11 5868-2140)</span>
+        <p id="consult-preview-text"></p>
+      </div>
+      <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+        <a id="consult-wa-link" class="btn btn-primary btn-sm" href="whatsapp://send?phone=5491158682140">Abrir en WhatsApp</a>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="copyConsultMessage()">Copiar consulta</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeConsultBanner()">Cerrar</button>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="catalog-workspace">
+      <!-- Left: Search, Filters & 30-Perfume Editorial Grid -->
+      <section aria-label="Catálogo de fragancias">
+        <div class="controls-panel">
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="search-input">Buscar perfume, casa o mililitros</label>
+              <input
+                type="search"
+                id="search-input"
+                class="field-input"
+                placeholder="Ej. Sauvage, Erba Pura, Lattafa, 100ML…"
+                oninput="handleSearchInput(this.value)"
+              >
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="brand-select">Filtrar por casa</label>
+              <select id="brand-select" class="field-select" onchange="handleBrandChange(this.value)">
+                <option value="all">Todas las casas (14)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sort-select">Ordenar catálogo</label>
+              <select id="sort-select" class="field-select" onchange="handleSortChange(this.value)">
+                <option value="catalog">Orden editorial del catálogo</option>
+                <option value="price-asc">Menor precio al público</option>
+                <option value="price-desc">Mayor precio al público</option>
+                <option value="name-asc">Alfabético (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-chips-bar">
+            <div class="chip-group" role="group" aria-label="Filtrar por universo olfativo">
+              <button type="button" class="filter-chip is-active" data-universe="all" onclick="handleUniverseChange('all')">Todas (30)</button>
+              <button type="button" class="filter-chip" data-universe="Nicho & Alta Gama" onclick="handleUniverseChange('Nicho & Alta Gama')">Nicho & Alta Gama</button>
+              <button type="button" class="filter-chip" data-universe="Diseñador" onclick="handleUniverseChange('Diseñador')">Diseñador</button>
+              <button type="button" class="filter-chip" data-universe="Perfumería Árabe" onclick="handleUniverseChange('Perfumería Árabe')">Perfumería Árabe</button>
+            </div>
+            <span class="results-meta" id="results-count">Mostrando 30 de 30 fragancias</span>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+
+        <div class="empty-catalog" id="empty-catalog">
+          <p class="product-title">No encontramos fragancias con ese filtro</p>
+          <p class="product-detail">Probá limpiando la búsqueda o seleccionando todas las casas del catálogo.</p>
+          <button type="button" class="btn btn-secondary" onclick="resetCatalogFilters()">Restablecer filtros</button>
+        </div>
+      </section>
+
+      <!-- Right: Shopping Cart & Automatic WhatsApp Order Generator -->
+      <aside class="cart-panel" id="seccion-carrito" aria-label="Carrito de compras y envío por WhatsApp">
+        <div class="cart-header">
+          <h2 class="cart-title">Tu Selección</h2>
+          <span class="cart-count-label" id="cart-badge">0 ítems</span>
+        </div>
+
+        <!-- Empty State -->
+        <div class="cart-empty" id="cart-empty-state">
+          <p>
+            Aún no agregaste perfumes a tu pedido. Sumá las fragancias desde el catálogo para calcular el total al público y generar el mensaje automático para WhatsApp.
+          </p>
+          <a class="btn btn-secondary" href="whatsapp://send?phone=5491158682140&text=Hola%20Boggi%20Perfumes%2C%20quisiera%20recibir%20asesoramiento%20sobre%20las%20fragancias%20disponibles.">
+            Consultar sin carrito por WhatsApp
+          </a>
+        </div>
+
+        <!-- Populated State -->
+        <div id="cart-populated-state" style="display: none; gap: var(--space-lg); flex-direction: column;">
+          <ul class="cart-items" id="cart-items-list"></ul>
+
+          <div class="cart-customer-fields">
+            <div class="field-group">
+              <label class="field-label" for="customer-name">Tu nombre (opcional)</label>
+              <input
+                type="text"
+                id="customer-name"
+                class="field-input"
+                placeholder="Para personalizar el mensaje"
+                oninput="handleCustomerFieldChange()"
+              >
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="customer-note">Zona de entrega o comentario (opcional)</label>
+              <input
+                type="text"
+                id="customer-note"
+                class="field-input"
+                placeholder="Ej. Retiro, envío CABA / GBA…"
+                oninput="handleCustomerFieldChange()"
+              >
+            </div>
+          </div>
+
+          <div class="cart-summary">
+            <div class="summary-line">
+              <span>Unidades seleccionadas</span>
+              <span id="cart-total-units">0</span>
+            </div>
+            <div class="summary-line">
+              <span>Lista de precios</span>
+              <span>Precio al público</span>
+            </div>
+            <div class="summary-total">
+              <span class="label">Total del pedido</span>
+              <span class="amount" id="cart-total-price">$ 0</span>
+            </div>
+          </div>
+
+          <div class="wa-preview-box">
+            <span class="field-label" style="color: var(--tertiary);">Mensaje generado para WhatsApp</span>
+            <pre class="wa-preview-text" id="wa-message-preview"></pre>
+          </div>
+
+          <div class="cart-actions">
+            <a
+              id="btn-send-whatsapp"
+              class="btn btn-primary"
+              href="whatsapp://send?phone=5491158682140"
+              onclick="handleWhatsAppOrderClick()"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              Enviar pedido por WhatsApp
+            </a>
+            <button type="button" class="btn btn-secondary" onclick="copyOrderMessage()">
+              Copiar mensaje del pedido
+            </button>
+            <button type="button" id="btn-clear-cart" class="btn btn-ghost" onclick="clearCartWithConfirm(this)">
+              Vaciar selección
+            </button>
+          </div>
+
+          <div class="inline-status" id="cart-status-msg" aria-live="polite"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Editorial Footer -->
+    <footer class="editorial-footer">
+      <span class="field-label" style="color: var(--tertiary);">Boggi Perfumes · Atención Directa</span>
+      <p class="footer-note">
+        Todas las fragancias publicadas corresponden al catálogo vigente de Boggi Perfumes (30 perfumes disponibles al público). Ante cualquier consulta sobre stock, envíos o medios de pago, escribinos directamente al WhatsApp <strong>+54 9 11 5868-2140</strong>.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); justify-content: center;">
+        <a class="btn btn-primary" href="whatsapp://send?phone=5491158682140&text=Hola%20Boggi%20Perfumes%2C%20quiero%20hacer%20una%20consulta%20sobre%20el%20cat%C3%A1logo.">
+          Escribir al +54 9 11 5868-2140
+        </a>
+        <button type="button" class="btn btn-secondary" onclick="copyPhoneNumber()">
+          Copiar número WhatsApp
+        </button>
+      </div>
+      <div class="inline-status" id="footer-status-msg" aria-live="polite"></div>
+      <p class="footer-meta">Fuente: Catálogo de Perfumes Boggi · Selección de 30 fragancias · Precios al público</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const WHATSAPP_NUMBER = `5491158682140`;
+
+    const PERFUMES = [
+      {
+        id: `xerjoff-erba-pura`,
+        brand: `Xerjoff`,
+        name: `ERBA PURA 100ML`,
+        detail: `Original con su paño, QR y código batch`,
+        price: 380000,
+        universe: `Nicho & Alta Gama`,
+        notes: `Cítricos Sicilianos · Frutas · Almizcle Blanco`,
+        silhouette: `xerjoff`,
+        tonePrimary: `var(--bottle-turquoise)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `ERBA PURA`
+      },
+      {
+        id: `valentino-born-in-roma-edt`,
+        brand: `Valentino`,
+        name: `BORN IN ROMA EDT 100ML`,
+        detail: `Original con QR y código batch`,
+        price: 250000,
+        universe: `Diseñador`,
+        notes: `Salvia · Vetiver · Notas Minerales`,
+        silhouette: `valentino`,
+        tonePrimary: `var(--bottle-smoke)`,
+        toneSecondary: `var(--bottle-champagne)`,
+        bottleLabel: `BORN IN ROMA`
+      },
+      {
+        id: `valentino-born-in-roma-intense`,
+        brand: `Valentino`,
+        name: `BORN IN ROMA INTENSE 100ML`,
+        detail: `Eau de Parfum Intense`,
+        price: 300000,
+        universe: `Diseñador`,
+        notes: `Vainilla Bourbon · Lavanda · Vetiver`,
+        silhouette: `valentino`,
+        tonePrimary: `var(--bottle-crimson)`,
+        toneSecondary: `var(--bottle-espresso)`,
+        bottleLabel: `INTENSE`
+      },
+      {
+        id: `dior-sauvage-edt`,
+        brand: `Dior`,
+        name: `SAUVAGE EDT 100ML`,
+        detail: `Eau de Toilette`,
+        price: 250000,
+        universe: `Diseñador`,
+        notes: `Bergamota de Calabria · Pimienta · Ambroxan`,
+        silhouette: `dior`,
+        tonePrimary: `var(--bottle-cobalt)`,
+        toneSecondary: `var(--bottle-espresso)`,
+        bottleLabel: `SAUVAGE`
+      },
+      {
+        id: `dior-sauvage-elixir`,
+        brand: `Dior`,
+        name: `SAUVAGE ELIXIR 100ML`,
+        detail: `Elixir`,
+        price: 450000,
+        universe: `Nicho & Alta Gama`,
+        notes: `Canela · Nuez Moscada · Lavanda · Sándalo`,
+        silhouette: `dior`,
+        tonePrimary: `var(--bottle-espresso)`,
+        toneSecondary: `var(--bottle-cobalt)`,
+        bottleLabel: `ELIXIR`
+      },
+      {
+        id: `jpg-le-male-elixir`,
+        brand: `Jean Paul Gaultier`,
+        name: `LE MALE ELIXIR 125ML`,
+        detail: `Edición dorada`,
+        price: 250000,
+        universe: `Diseñador`,
+        notes: `Miel · Tabaco · Haba Tonka · Lavanda`,
+        silhouette: `jpg_torso`,
+        tonePrimary: `var(--bottle-gold)`,
+        toneSecondary: `var(--bottle-amber)`,
+        bottleLabel: `LE MALE ELIXIR`
+      },
+      {
+        id: `jpg-le-male-le-parfum`,
+        brand: `Jean Paul Gaultier`,
+        name: `LE MALE LE PARFUM 125ML`,
+        detail: `Eau de Parfum Intense`,
+        price: 215000,
+        universe: `Diseñador`,
+        notes: `Cardamomo · Iris · Vainilla Oriental`,
+        silhouette: `jpg_torso`,
+        tonePrimary: `var(--bottle-espresso)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `LE PARFUM`
+      },
+      {
+        id: `jpg-le-beau-edt`,
+        brand: `Jean Paul Gaultier`,
+        name: `LE BEAU EDT 125ML`,
+        detail: `Eau de Toilette`,
+        price: 190000,
+        universe: `Diseñador`,
+        notes: `Coco · Bergamota · Haba Tonka`,
+        silhouette: `jpg_torso`,
+        tonePrimary: `var(--bottle-emerald)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `LE BEAU`
+      },
+      {
+        id: `jpg-scandal-le-parfum`,
+        brand: `Jean Paul Gaultier`,
+        name: `SCANDAL LE PARFUM 100ML`,
+        detail: `Frasco negro / caja roja`,
+        price: 220000,
+        universe: `Diseñador`,
+        notes: `Geranio · Haba Tonka · Sándalo Intenso`,
+        silhouette: `scandal`,
+        tonePrimary: `var(--bottle-espresso)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `SCANDAL`
+      },
+      {
+        id: `jpg-scandal-edt`,
+        brand: `Jean Paul Gaultier`,
+        name: `SCANDAL EDT 100ML`,
+        detail: `Frasco transparente / caja roja`,
+        price: 205000,
+        universe: `Diseñador`,
+        notes: `Caramelo · Salvia · Vetiver`,
+        silhouette: `scandal`,
+        tonePrimary: `var(--bottle-amber)`,
+        toneSecondary: `var(--bottle-champagne)`,
+        bottleLabel: `SCANDAL EDT`
+      },
+      {
+        id: `paco-invictus-victory-elixir`,
+        brand: `Paco Rabanne`,
+        name: `INVICTUS VICTORY ELIXIR`,
+        detail: `Parfum Intense`,
+        price: 240000,
+        universe: `Diseñador`,
+        notes: `Incienso · Vainilla Negra · Haba Tonka`,
+        silhouette: `invictus`,
+        tonePrimary: `var(--bottle-espresso)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `VICTORY`
+      },
+      {
+        id: `paco-phantom-parfum`,
+        brand: `Paco Rabanne`,
+        name: `PHANTOM PARFUM`,
+        detail: `Edición negra`,
+        price: 203000,
+        universe: `Diseñador`,
+        notes: `Lavanda · Vainilla · Vetiver Ahumado`,
+        silhouette: `phantom`,
+        tonePrimary: `var(--bottle-espresso)`,
+        toneSecondary: `var(--bottle-smoke)`,
+        bottleLabel: `PHANTOM`
+      },
+      {
+        id: `paco-one-million`,
+        brand: `Paco Rabanne`,
+        name: `ONE MILLION`,
+        detail: `Eau de Toilette`,
+        price: 170000,
+        universe: `Diseñador`,
+        notes: `Mandarina · Canela · Cuero Rubio`,
+        silhouette: `onemillion`,
+        tonePrimary: `var(--bottle-gold)`,
+        toneSecondary: `var(--bottle-amber)`,
+        bottleLabel: `1 MILLION`
+      },
+      {
+        id: `armani-swy-edt`,
+        brand: `Emporio Armani`,
+        name: `STRONGER WITH YOU 100ML`,
+        detail: `Eau de Toilette`,
+        price: 190000,
+        universe: `Diseñador`,
+        notes: `Castaña Glaseada · Salvia · Vainilla`,
+        silhouette: `armani`,
+        tonePrimary: `var(--bottle-amber)`,
+        toneSecondary: `var(--bottle-smoke)`,
+        bottleLabel: `SWY EDT`
+      },
+      {
+        id: `armani-swy-intensely`,
+        brand: `Emporio Armani`,
+        name: `STRONGER WITH YOU INTENSELY 100ML`,
+        detail: `Eau de Parfum`,
+        price: 220000,
+        universe: `Diseñador`,
+        notes: `Toffee · Canela · Ámbar · Gamuza`,
+        silhouette: `armani`,
+        tonePrimary: `var(--bottle-cognac)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `INTENSELY`
+      },
+      {
+        id: `armani-swy-powerfully`,
+        brand: `Emporio Armani`,
+        name: `STRONGER WITH YOU POWERFULLY 100ML`,
+        detail: `Eau de Parfum`,
+        price: 315000,
+        universe: `Diseñador`,
+        notes: `Castaña · Especias Cálidas · Maderas`,
+        silhouette: `armani`,
+        tonePrimary: `var(--bottle-crimson)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `POWERFULLY`
+      },
+      {
+        id: `versace-eros-edt`,
+        brand: `Versace`,
+        name: `EROS EDT 100ML`,
+        detail: `Eau de Toilette`,
+        price: 190000,
+        universe: `Diseñador`,
+        notes: `Menta · Manzana Verde · Ambroxan`,
+        silhouette: `versace`,
+        tonePrimary: `var(--bottle-turquoise)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `EROS`
+      },
+      {
+        id: `versace-eros-flame`,
+        brand: `Versace`,
+        name: `EROS FLAME EDP 100ML`,
+        detail: `Eau de Parfum`,
+        price: 195000,
+        universe: `Diseñador`,
+        notes: `Mandarina · Pimienta Negra · Sándalo`,
+        silhouette: `versace`,
+        tonePrimary: `var(--bottle-crimson)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `EROS FLAME`
+      },
+      {
+        id: `ch-bad-boy-cobalt`,
+        brand: `Carolina Herrera`,
+        name: `BAD BOY COBALT 100ML`,
+        detail: `Eau de Parfum Électrique`,
+        price: 215000,
+        universe: `Diseñador`,
+        notes: `Ciruela · Pimienta Rosa · Trufa · Vetiver`,
+        silhouette: `badboy`,
+        tonePrimary: `var(--bottle-cobalt)`,
+        toneSecondary: `var(--bottle-espresso)`,
+        bottleLabel: `COBALT`
+      },
+      {
+        id: `armaf-odyssey-mandarin-sky`,
+        brand: `Armaf`,
+        name: `ODYSSEY MANDARIN SKY ELIXIR`,
+        detail: `Limited Edition`,
+        price: 82000,
+        universe: `Perfumería Árabe`,
+        notes: `Mandarina · Caramelo · Salvia · Vetiver`,
+        silhouette: `odyssey`,
+        tonePrimary: `var(--bottle-mandarin)`,
+        toneSecondary: `var(--bottle-espresso)`,
+        bottleLabel: `MANDARIN SKY`
+      },
+      {
+        id: `armaf-odyssey-spectra`,
+        brand: `Armaf`,
+        name: `ODYSSEY SPECTRA`,
+        detail: `Eau de Parfum`,
+        price: 58000,
+        universe: `Perfumería Árabe`,
+        notes: `Canela · Tabaco · Vainilla Especiada`,
+        silhouette: `odyssey`,
+        tonePrimary: `var(--bottle-plum)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `SPECTRA`
+      },
+      {
+        id: `lattafa-asad-bourbon`,
+        brand: `Lattafa`,
+        name: `ASAD BOURBON 100ML`,
+        detail: `Eau de Parfum`,
+        price: 79000,
+        universe: `Perfumería Árabe`,
+        notes: `Cacao · Vainilla Bourbon · Pimienta`,
+        silhouette: `lattafa_asad`,
+        tonePrimary: `var(--bottle-cognac)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `ASAD BOURBON`
+      },
+      {
+        id: `lattafa-the-kingdom`,
+        brand: `Lattafa`,
+        name: `THE KINGDOM 100ML`,
+        detail: `Eau de Parfum`,
+        price: 64000,
+        universe: `Perfumería Árabe`,
+        notes: `Salvia · Lavanda · Tabaco · Vainilla`,
+        silhouette: `lattafa_kingdom`,
+        tonePrimary: `var(--bottle-emerald)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `THE KINGDOM`
+      },
+      {
+        id: `lattafa-honor-and-glory`,
+        brand: `Lattafa`,
+        name: `BADE'E AL OUD HONOR AND GLORY 100ML`,
+        detail: `Frasco blanco y dorado`,
+        price: 55000,
+        universe: `Perfumería Árabe`,
+        notes: `Piña Crème Brûlée · Cúrcuma · Sándalo`,
+        silhouette: `lattafa_honor`,
+        tonePrimary: `var(--bottle-ivory)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `HONOR & GLORY`
+      },
+      {
+        id: `rasasi-hawas-fire`,
+        brand: `Rasasi`,
+        name: `HAWAS FIRE 100ML`,
+        detail: `Eau de Parfum`,
+        price: 86000,
+        universe: `Perfumería Árabe`,
+        notes: `Salvia Roja · Jazmín Egipcio · Ámbar`,
+        silhouette: `hawas`,
+        tonePrimary: `var(--bottle-crimson)`,
+        toneSecondary: `var(--bottle-amber)`,
+        bottleLabel: `HAWAS FIRE`
+      },
+      {
+        id: `french-avenue-liquid-brun`,
+        brand: `French Avenue`,
+        name: `LIQUID BRUN`,
+        detail: `Eau de Parfum`,
+        price: 83000,
+        universe: `Perfumería Árabe`,
+        notes: `Canela · Flor de Azahar · Praliné · Vainilla`,
+        silhouette: `liquid_brun`,
+        tonePrimary: `var(--bottle-cognac)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `LIQUID BRUN`
+      },
+      {
+        id: `afnan-9pm`,
+        brand: `Afnan`,
+        name: `9PM EDP 100ML`,
+        detail: `Eau de Parfum`,
+        price: 65000,
+        universe: `Perfumería Árabe`,
+        notes: `Manzana · Canela · Vainilla · Ámbar`,
+        silhouette: `afnan`,
+        tonePrimary: `var(--bottle-espresso)`,
+        toneSecondary: `var(--bottle-champagne)`,
+        bottleLabel: `9PM`
+      },
+      {
+        id: `al-haramain-amber-oud-gold`,
+        brand: `Al Haramain`,
+        name: `AMBER OUD GOLD 120ML`,
+        detail: `Edición dorada`,
+        price: 115000,
+        universe: `Perfumería Árabe`,
+        notes: `Melón · Piña · Ámbar · Vainilla`,
+        silhouette: `amber_oud`,
+        tonePrimary: `var(--bottle-gold)`,
+        toneSecondary: `var(--bottle-espresso)`,
+        bottleLabel: `GOLD EDITION`
+      },
+      {
+        id: `al-haramain-aqua-dubai`,
+        brand: `Al Haramain`,
+        name: `AMBER OUD AQUA DUBAI 100ML`,
+        detail: `Edición azul`,
+        price: 105000,
+        universe: `Perfumería Árabe`,
+        notes: `Bergamota · Té Verde · Almizcle Marino`,
+        silhouette: `amber_oud`,
+        tonePrimary: `var(--bottle-cobalt)`,
+        toneSecondary: `var(--bottle-champagne)`,
+        bottleLabel: `AQUA DUBAI`
+      },
+      {
+        id: `al-haramain-dubai-night`,
+        brand: `Al Haramain`,
+        name: `AMBER OUD DUBAI NIGHT 100ML`,
+        detail: `Edición noche`,
+        price: 110000,
+        universe: `Perfumería Árabe`,
+        notes: `Azafrán · Oud · Rosa · Haba Tonka`,
+        silhouette: `amber_oud`,
+        tonePrimary: `var(--bottle-smoke)`,
+        toneSecondary: `var(--bottle-gold)`,
+        bottleLabel: `DUBAI NIGHT`
+      }
+    ];
+
+    let appState = {
+      cart: {},
+      customerName: ``,
+      customerNote: ``,
+      search: ``,
+      brand: `all`,
+      universe: `all`,
+      sort: `catalog`,
+      lastConsultText: ``
+    };
+
+    function formatARS(amount) {
+      return `$ ` + Number(amount || 0).toLocaleString(`es-AR`);
+    }
+
+    function encodeWaText(text) {
+      return encodeURIComponent(text);
+    }
+
+    function buildWhatsAppHref(message) {
+      return `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${encodeWaText(message)}`;
+    }
+
+    function renderBottleSVG(p) {
+      const gradId = `grad-${p.id}`;
+      const c1 = p.tonePrimary;
+      const c2 = p.toneSecondary;
+      let bottleShape = ``;
+
+      if (p.silhouette === `xerjoff`) {
+        bottleShape = `
+          <path d="M92,72 L148,72 L156,56 L138,44 L102,44 L84,56 Z" fill="${c2}" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <rect x="104" y="72" width="32" height="12" fill="var(--bottle-espresso)" stroke="${c2}" stroke-width="1"/>
+          <path d="M74,98 Q120,84 166,98 L174,230 Q174,244 156,248 L84,248 Q66,244 66,230 Z" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.5"/>
+          <rect x="86" y="128" width="68" height="66" fill="var(--bottle-espresso)" stroke="${c2}" stroke-width="1.2"/>
+          <rect x="92" y="134" width="56" height="54" fill="none" stroke="${c2}" stroke-width="0.7" stroke-opacity="0.7"/>
+          <text x="120" y="156" text-anchor="middle" fill="${c2}" font-size="8.5" letter-spacing="2" font-family="Jost, sans-serif">XERJOFF</text>
+          <text x="120" y="172" text-anchor="middle" fill="var(--on-surface)" font-size="7.5" letter-spacing="1.2" font-family="Italiana, serif">${p.bottleLabel}</text>
+        `;
+      } else if (p.silhouette === `valentino`) {
+        bottleShape = `
+          <rect x="102" y="42" width="36" height="32" fill="var(--bottle-espresso)" stroke="${c2}" stroke-width="1.2"/>
+          <rect x="94" y="74" width="52" height="10" fill="${c2}"/>
+          <rect x="68" y="84" width="104" height="164" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.4"/>
+          <line x1="68" y1="112" x2="172" y2="112" stroke="var(--bottle-highlight)" stroke-width="0.8"/>
+          <line x1="68" y1="140" x2="172" y2="140" stroke="var(--bottle-highlight)" stroke-width="0.8"/>
+          <line x1="68" y1="198" x2="172" y2="198" stroke="var(--bottle-highlight)" stroke-width="0.8"/>
+          <line x1="94" y1="84" x2="94" y2="248" stroke="var(--bottle-highlight)" stroke-width="0.8"/>
+          <line x1="146" y1="84" x2="146" y2="248" stroke="var(--bottle-highlight)" stroke-width="0.8"/>
+          <rect x="82" y="132" width="76" height="64" fill="var(--bottle-espresso)" stroke="${c2}" stroke-width="1"/>
+          <text x="120" y="156" text-anchor="middle" fill="${c2}" font-size="8" letter-spacing="2" font-family="Jost, sans-serif">VALENTINO</text>
+          <text x="120" y="174" text-anchor="middle" fill="var(--on-surface)" font-size="8" letter-spacing="1.5" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+        `;
+      } else if (p.silhouette === `dior`) {
+        bottleShape = `
+          <rect x="98" y="44" width="44" height="38" fill="var(--bottle-espresso)" stroke="${c2}" stroke-width="1.2"/>
+          <line x1="98" y1="54" x2="142" y2="54" stroke="var(--bottle-highlight)" stroke-width="0.8"/>
+          <line x1="98" y1="64" x2="142" y2="64" stroke="var(--bottle-highlight)" stroke-width="0.8"/>
+          <rect x="74" y="82" width="92" height="166" rx="14" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.4"/>
+          <rect x="84" y="86" width="12" height="156" fill="var(--bottle-highlight)" opacity="0.35"/>
+          <text x="120" y="148" text-anchor="middle" fill="var(--on-surface)" font-size="11" letter-spacing="2.5" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+          <text x="120" y="174" text-anchor="middle" fill="var(--tertiary)" font-size="8.5" letter-spacing="3" font-family="Italiana, serif">DIOR</text>
+        `;
+      } else if (p.silhouette === `jpg_torso`) {
+        bottleShape = `
+          <rect x="108" y="40" width="24" height="24" fill="${c2}" stroke="var(--tertiary)" stroke-width="1"/>
+          <rect x="100" y="64" width="40" height="10" fill="${c2}"/>
+          <path d="M84,82 Q120,72 156,82 L164,124 Q152,160 156,198 L152,244 Q120,252 88,244 L84,198 Q88,160 76,124 Z" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.5"/>
+          <line x1="84" y1="118" x2="156" y2="118" stroke="${c2}" stroke-width="1" opacity="0.65"/>
+          <line x1="86" y1="134" x2="154" y2="134" stroke="${c2}" stroke-width="1" opacity="0.65"/>
+          <line x1="88" y1="150" x2="152" y2="150" stroke="${c2}" stroke-width="1" opacity="0.65"/>
+          <line x1="88" y1="166" x2="152" y2="166" stroke="${c2}" stroke-width="1" opacity="0.65"/>
+          <text x="120" y="212" text-anchor="middle" fill="var(--on-surface)" font-size="7.5" letter-spacing="1.6" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+        `;
+      } else if (p.silhouette === `scandal`) {
+        bottleShape = `
+          <path d="M98,66 L104,40 L114,52 L120,34 L126,52 L136,40 L142,66 Z" fill="${c2}" stroke="var(--tertiary)" stroke-width="1.1"/>
+          <rect x="94" y="66" width="52" height="10" fill="${c2}"/>
+          <rect x="74" y="76" width="92" height="172" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.5"/>
+          <rect x="88" y="130" width="64" height="58" fill="var(--bottle-espresso)" stroke="${c2}" stroke-width="1.1"/>
+          <text x="120" y="156" text-anchor="middle" fill="${c2}" font-size="9" letter-spacing="2" font-family="Italiana, serif">${p.bottleLabel}</text>
+          <text x="120" y="174" text-anchor="middle" fill="var(--on-surface-variant)" font-size="7" letter-spacing="1.8" font-family="Jost, sans-serif">GAULTIER</text>
+        `;
+      } else if (p.silhouette === `invictus`) {
+        bottleShape = `
+          <rect x="96" y="48" width="48" height="22" fill="${c2}"/>
+          <path d="M62,76 Q46,96 72,130 L84,130" fill="none" stroke="${c2}" stroke-width="6"/>
+          <path d="M178,76 Q194,96 168,130 L156,130" fill="none" stroke="${c2}" stroke-width="6"/>
+          <path d="M72,70 L168,70 L150,214 L142,248 L98,248 L90,214 Z" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.5"/>
+          <path d="M104,126 L120,174 L136,126" fill="none" stroke="${c2}" stroke-width="2.5"/>
+          <text x="120" y="206" text-anchor="middle" fill="${c2}" font-size="8" letter-spacing="2" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+        `;
+      } else if (p.silhouette === `phantom`) {
+        bottleShape = `
+          <rect x="104" y="44" width="32" height="22" fill="var(--bottle-smoke)" stroke="${c2}" stroke-width="1"/>
+          <rect x="74" y="66" width="92" height="114" rx="18" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.5"/>
+          <rect x="86" y="88" width="68" height="26" rx="8" fill="var(--bottle-espresso)" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <circle cx="104" cy="101" r="4" fill="var(--tertiary)"/>
+          <circle cx="136" cy="101" r="4" fill="var(--tertiary)"/>
+          <rect x="82" y="182" width="32" height="66" fill="${c1}" stroke="${c2}" stroke-width="1.2"/>
+          <rect x="126" y="182" width="32" height="66" fill="${c1}" stroke="${c2}" stroke-width="1.2"/>
+          <text x="120" y="156" text-anchor="middle" fill="var(--on-surface)" font-size="8" letter-spacing="2" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+        `;
+      } else if (p.silhouette === `onemillion`) {
+        bottleShape = `
+          <polygon points="78,60 162,60 176,84 176,232 162,248 78,248 64,232 64,84" fill="url(#${gradId})" stroke="var(--bottle-champagne)" stroke-width="1.6"/>
+          <polygon points="86,74 154,74 162,90 162,224 154,234 86,234 78,224 78,90" fill="none" stroke="var(--bottle-espresso)" stroke-width="1.2"/>
+          <text x="120" y="134" text-anchor="middle" fill="var(--bottle-espresso)" font-size="22" font-family="Italiana, serif">1M</text>
+          <text x="120" y="164" text-anchor="middle" fill="var(--bottle-espresso)" font-size="8" letter-spacing="2" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+          <text x="120" y="192" text-anchor="middle" fill="var(--bottle-espresso)" font-size="7" letter-spacing="2" font-family="Jost, sans-serif">RABANNE</text>
+        `;
+      } else if (p.silhouette === `armani`) {
+        bottleShape = `
+          <circle cx="120" cy="56" r="18" fill="${c2}" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <line x1="100" y1="68" x2="140" y2="68" stroke="var(--bottle-espresso)" stroke-width="1.5"/>
+          <line x1="100" y1="74" x2="140" y2="74" stroke="var(--bottle-espresso)" stroke-width="1.5"/>
+          <rect x="68" y="80" width="104" height="168" rx="22" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.5"/>
+          <rect x="80" y="92" width="14" height="142" rx="6" fill="var(--bottle-highlight)" opacity="0.35"/>
+          <text x="120" y="150" text-anchor="middle" fill="var(--on-surface)" font-size="7.5" letter-spacing="1.6" font-family="Jost, sans-serif">STRONGER</text>
+          <text x="120" y="164" text-anchor="middle" fill="var(--on-surface)" font-size="7.5" letter-spacing="1.6" font-family="Jost, sans-serif">WITH YOU</text>
+          <text x="120" y="184" text-anchor="middle" fill="var(--tertiary)" font-size="7" letter-spacing="1.8" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+        `;
+      } else if (p.silhouette === `versace`) {
+        bottleShape = `
+          <rect x="92" y="42" width="56" height="36" fill="${c2}" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <rect x="64" y="78" width="112" height="170" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.6"/>
+          <rect x="74" y="88" width="92" height="150" fill="none" stroke="${c2}" stroke-width="1" stroke-dasharray="6 4"/>
+          <circle cx="120" cy="148" r="24" fill="${c2}" stroke="var(--bottle-espresso)" stroke-width="1.4"/>
+          <circle cx="120" cy="148" r="15" fill="none" stroke="var(--bottle-espresso)" stroke-width="1"/>
+          <text x="120" y="204" text-anchor="middle" fill="var(--on-surface)" font-size="8.5" letter-spacing="2" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+        `;
+      } else if (p.silhouette === `badboy`) {
+        bottleShape = `
+          <polygon points="122,40 162,40 132,126 168,126 96,248 114,154 76,154" fill="url(#${gradId})" stroke="var(--tertiary)" stroke-width="1.6"/>
+          <text x="120" y="264" text-anchor="middle" fill="var(--tertiary)" font-size="8" letter-spacing="2" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+        `;
+      } else if (p.silhouette === `odyssey`) {
+        bottleShape = `
+          <path d="M100,46 L140,46 L146,74 L94,74 Z" fill="${c2}" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <rect x="70" y="74" width="100" height="174" rx="18" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.6"/>
+          <line x1="70" y1="112" x2="170" y2="112" stroke="${c2}" stroke-width="1.4"/>
+          <line x1="70" y1="210" x2="170" y2="210" stroke="${c2}" stroke-width="1.4"/>
+          <rect x="86" y="128" width="68" height="66" fill="var(--bottle-espresso)" stroke="${c2}" stroke-width="1"/>
+          <text x="120" y="154" text-anchor="middle" fill="${c2}" font-size="7.5" letter-spacing="1.8" font-family="Jost, sans-serif">ODYSSEY</text>
+          <text x="120" y="172" text-anchor="middle" fill="var(--on-surface)" font-size="7" letter-spacing="1.4" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+        `;
+      } else if (p.silhouette === `lattafa_asad` || p.silhouette === `lattafa_kingdom` || p.silhouette === `lattafa_honor`) {
+        bottleShape = `
+          <polygon points="98,68 106,42 134,42 142,68" fill="${c2}" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <rect x="70" y="68" width="100" height="180" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.8"/>
+          <rect x="82" y="82" width="76" height="152" fill="none" stroke="${c2}" stroke-width="1"/>
+          <polygon points="120,104 146,144 120,184 94,144" fill="var(--bottle-espresso)" stroke="${c2}" stroke-width="1.2"/>
+          <text x="120" y="148" text-anchor="middle" fill="${c2}" font-size="7" letter-spacing="1.4" font-family="Jost, sans-serif">LATTAFA</text>
+          <text x="120" y="212" text-anchor="middle" fill="${p.silhouette === 'lattafa_honor' ? 'var(--bottle-espresso)' : 'var(--on-surface)'}" font-size="7.5" letter-spacing="1.4" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+        `;
+      } else if (p.silhouette === `hawas` || p.silhouette === `afnan`) {
+        bottleShape = `
+          <rect x="94" y="42" width="52" height="34" fill="${c2}" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <rect x="68" y="76" width="104" height="172" rx="8" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.5"/>
+          <rect x="80" y="88" width="12" height="148" fill="var(--bottle-highlight)" opacity="0.35"/>
+          <rect x="86" y="130" width="68" height="58" fill="var(--bottle-espresso)" stroke="${c2}" stroke-width="1"/>
+          <text x="120" y="156" text-anchor="middle" fill="var(--on-surface)" font-size="9" letter-spacing="2" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+          <text x="120" y="174" text-anchor="middle" fill="var(--tertiary)" font-size="7" letter-spacing="2" font-family="Jost, sans-serif">${p.brand.toUpperCase()}</text>
+        `;
+      } else if (p.silhouette === `liquid_brun`) {
+        bottleShape = `
+          <rect x="98" y="42" width="44" height="34" fill="${c2}" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <path d="M74,76 L166,76 L176,120 L166,248 L74,248 L64,120 Z" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.6"/>
+          <circle cx="120" cy="148" r="24" fill="var(--bottle-espresso)" stroke="${c2}" stroke-width="1.4"/>
+          <text x="120" y="151" text-anchor="middle" fill="${c2}" font-size="8" letter-spacing="1.6" font-family="Italiana, serif">LB</text>
+          <text x="120" y="206" text-anchor="middle" fill="var(--on-surface)" font-size="8" letter-spacing="1.8" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+        `;
+      } else {
+        /* Al Haramain Amber Oud monolith */
+        bottleShape = `
+          <rect x="96" y="42" width="48" height="32" fill="${c2}" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <rect x="66" y="74" width="108" height="174" fill="url(#${gradId})" stroke="${c2}" stroke-width="1.6"/>
+          <rect x="80" y="100" width="80" height="118" fill="var(--bottle-espresso)" stroke="${c2}" stroke-width="1.2"/>
+          <text x="120" y="132" text-anchor="middle" fill="${c2}" font-size="7" letter-spacing="2" font-family="Jost, sans-serif">AL HARAMAIN</text>
+          <text x="120" y="156" text-anchor="middle" fill="var(--on-surface)" font-size="9" letter-spacing="1.6" font-family="Italiana, serif">AMBER OUD</text>
+          <text x="120" y="182" text-anchor="middle" fill="var(--tertiary)" font-size="7.5" letter-spacing="1.6" font-family="Jost, sans-serif">${p.bottleLabel}</text>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Frasco ilustrado de ${p.brand} ${p.name}">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="${c1}" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="${c2}" stop-opacity="0.88"/>
+            </linearGradient>
+          </defs>
+          <line x1="36" y1="252" x2="204" y2="252" stroke="var(--outline)" stroke-width="1"/>
+          <ellipse cx="120" cy="256" rx="56" ry="5" fill="var(--bottle-shadow)"/>
+          ${bottleShape}
+        </svg>
+      `;
+    }
+
+    function getFilteredPerfumes() {
+      const q = appState.search.trim().toLowerCase();
+      let list = PERFUMES.filter((p) => {
+        if (appState.universe !== `all` && p.universe !== appState.universe) return false;
+        if (appState.brand !== `all` && p.brand !== appState.brand) return false;
+        if (q) {
+          const hay = `${p.brand} ${p.name} ${p.detail} ${p.notes} ${p.universe}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (appState.sort === `price-asc`) {
+        list = [...list].sort((a, b) => a.price - b.price);
+      } else if (appState.sort === `price-desc`) {
+        list = [...list].sort((a, b) => b.price - a.price);
+      } else if (appState.sort === `name-asc`) {
+        list = [...list].sort((a, b) => `${a.brand} ${a.name}`.localeCompare(`${b.brand} ${b.name}`));
+      }
+      return list;
+    }
+
+    function populateBrandFilter() {
+      const select = document.getElementById(`brand-select`);
+      if (!select) return;
+      const brands = Array.from(new Set(PERFUMES.map((p) => p.brand))).sort();
+      select.innerHTML = `<option value="all">Todas las casas (${brands.length})</option>` +
+        brands.map((b) => `<option value="${b}">${b}</option>`).join(``);
+      select.value = appState.brand;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById(`product-grid`);
+      const emptyEl = document.getElementById(`empty-catalog`);
+      const countEl = document.getElementById(`results-count`);
+      if (!grid || !emptyEl || !countEl) return;
+
+      const filtered = getFilteredPerfumes();
+      countEl.textContent = `Mostrando ${filtered.length} de ${PERFUMES.length} fragancias`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = ``;
+        emptyEl.classList.add(`is-visible`);
+        return;
+      }
+
+      emptyEl.classList.remove(`is-visible`);
+      grid.innerHTML = filtered.map((p) => {
+        const qty = appState.cart[p.id] || 0;
+        const actionBtnHtml = qty > 0
+          ? `
+            <div class="qty-stepper" aria-label="Cantidad de ${p.brand} ${p.name}">
+              <button type="button" class="qty-btn" aria-label="Quitar una unidad" onclick="updateCartQty('${p.id}', -1)">−</button>
+              <span class="qty-readout">${qty} en pedido</span>
+              <button type="button" class="qty-btn" aria-label="Sumar una unidad" onclick="updateCartQty('${p.id}', 1)">+</button>
+            </div>
+          `
+          : `
+            <button type="button" class="btn btn-primary btn-sm" onclick="updateCartQty('${p.id}', 1)">
+              Agregar al pedido
+            </button>
+          `;
+
+        return `
+          <article class="product-card">
+            <div class="card-top-meta">
+              <span class="brand-tag">${p.brand}</span>
+              <span class="stock-tag"><span class="stock-dot" aria-hidden="true"></span>Disponible</span>
+            </div>
+            <div class="bottle-stage">
+              ${renderBottleSVG(p)}
+              <span class="universe-corner">${p.universe}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="product-title">${p.name}</h3>
+              <p class="product-detail">${p.detail}</p>
+              <div class="product-notes">${p.notes}</div>
+            </div>
+            <div class="price-row">
+              <span class="price-caption">Precio al público</span>
+              <span class="price-value">${formatARS(p.price)}</span>
+            </div>
+            <div class="card-actions">
+              ${actionBtnHtml}
+              <button type="button" class="btn btn-secondary btn-sm" onclick="consultPerfume('${p.id}')" title="Consultar por WhatsApp">
+                WhatsApp
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function buildOrderWhatsAppMessage() {
+      const entries = Object.entries(appState.cart)
+        .filter(([, qty]) => qty > 0)
+        .map(([id, qty]) => {
+          const p = PERFUMES.find((item) => item.id === id);
+          return p ? { perfume: p, qty } : null;
+        })
+        .filter(Boolean);
+
+      if (entries.length === 0) return ``;
+
+      let totalUnits = 0;
+      let totalAmount = 0;
+      const lines = entries.map(({ perfume, qty }) => {
+        const sub = perfume.price * qty;
+        totalUnits += qty;
+        totalAmount += sub;
+        const unitNote = qty > 1 ? ` (${formatARS(perfume.price)} c/u)` : ``;
+        return `• ${qty}x ${perfume.brand} ${perfume.name} — ${formatARS(sub)}${unitNote}`;
+      });
+
+      const msgParts = [
+        `Hola Boggi Perfumes, quiero realizar el siguiente pedido (precios al público):`,
+        ``,
+        ...lines,
+        ``,
+        `Cantidad total: ${totalUnits} ${totalUnits === 1 ? `unidad` : `unidades`}`,
+        `Total del pedido: ${formatARS(totalAmount)}`
+      ];
+
+      const cleanName = (appState.customerName || ``).trim();
+      const cleanNote = (appState.customerNote || ``).trim();
+      if (cleanName) msgParts.push(`Nombre: ${cleanName}`);
+      if (cleanNote) msgParts.push(`Entrega / nota: ${cleanNote}`);
+
+      msgParts.push(``, `¿Me confirmás disponibilidad y medios de pago?`);
+      return msgParts.join(`\n`);
+    }
+
+    function renderCart() {
+      const emptyState = document.getElementById(`cart-empty-state`);
+      const popState = document.getElementById(`cart-populated-state`);
+      const itemsList = document.getElementById(`cart-items-list`);
+      const badgeEl = document.getElementById(`cart-badge`);
+      const headerCountEl = document.getElementById(`header-cart-count`);
+      const mobileSummaryEl = document.getElementById(`mobile-cart-summary`);
+      const totalUnitsEl = document.getElementById(`cart-total-units`);
+      const totalPriceEl = document.getElementById(`cart-total-price`);
+      const previewEl = document.getElementById(`wa-message-preview`);
+      const sendLink = document.getElementById(`btn-send-whatsapp`);
+
+      if (!emptyState || !popState || !itemsList || !badgeEl || !headerCountEl || !mobileSummaryEl || !totalUnitsEl || !totalPriceEl || !previewEl || !sendLink) {
+        return;
+      }
+
+      const entries = Object.entries(appState.cart)
+        .filter(([, qty]) => qty > 0)
+        .map(([id, qty]) => {
+          const p = PERFUMES.find((item) => item.id === id);
+          return p ? { perfume: p, qty } : null;
+        })
+        .filter(Boolean);
+
+      let totalUnits = 0;
+      let totalAmount = 0;
+      entries.forEach(({ perfume, qty }) => {
+        totalUnits += qty;
+        totalAmount += perfume.price * qty;
+      });
+
+      badgeEl.textContent = `${totalUnits} ${totalUnits === 1 ? `ítem` : `ítems`}`;
+      headerCountEl.textContent = String(totalUnits);
+      mobileSummaryEl.textContent = `${totalUnits} ${totalUnits === 1 ? `fragancia` : `fragancias`} · ${formatARS(totalAmount)}`;
+
+      if (entries.length === 0) {
+        emptyState.style.display = `flex`;
+        popState.style.display = `none`;
+        return;
+      }
+
+      emptyState.style.display = `none`;
+      popState.style.display = `flex`;
+
+      itemsList.innerHTML = entries.map(({ perfume, qty }) => {
+        const sub = perfume.price * qty;
+        return `
+          <li class="cart-item">
+            <div class="cart-item-top">
+              <span class="cart-item-name">${perfume.brand} ${perfume.name}</span>
+              <button type="button" class="cart-item-remove" onclick="removeFromCart('${perfume.id}')">Quitar</button>
+            </div>
+            <div class="cart-item-bottom">
+              <div class="mini-stepper">
+                <button type="button" aria-label="Restar unidad" onclick="updateCartQty('${perfume.id}', -1)">−</button>
+                <span>${qty}</span>
+                <button type="button" aria-label="Sumar unidad" onclick="updateCartQty('${perfume.id}', 1)">+</button>
+              </div>
+              <span class="cart-item-subtotal">${formatARS(sub)}</span>
+            </div>
+          </li>
+        `;
+      }).join(``);
+
+      totalUnitsEl.textContent = `${totalUnits} ${totalUnits === 1 ? `unidad` : `unidades`}`;
+      totalPriceEl.textContent = formatARS(totalAmount);
+
+      const message = buildOrderWhatsAppMessage();
+      previewEl.textContent = message;
+      sendLink.setAttribute(`href`, buildWhatsAppHref(message));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            cart: appState.cart,
+            customerName: appState.customerName,
+            customerNote: appState.customerNote
+          });
+        } catch (err) {
+          /* ignore transient save errors */
+        }
+      }
+    }
+
+    function updateCartQty(perfumeId, delta) {
+      const current = appState.cart[perfumeId] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete appState.cart[perfumeId];
+      } else {
+        appState.cart[perfumeId] = next;
+      }
+      resetClearBtnState();
+      renderCatalog();
+      renderCart();
+      persistState();
+    }
+
+    function removeFromCart(perfumeId) {
+      delete appState.cart[perfumeId];
+      resetClearBtnState();
+      renderCatalog();
+      renderCart();
+      persistState();
+    }
+
+    function resetClearBtnState() {
+      const clearBtn = document.getElementById(`btn-clear-cart`);
+      if (clearBtn) {
+        clearBtn.dataset.armed = `false`;
+        clearBtn.textContent = `Vaciar selección`;
+      }
+    }
+
+    function clearCartWithConfirm(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar vaciado`;
+        return;
+      }
+      appState.cart = {};
+      resetClearBtnState();
+      renderCatalog();
+      renderCart();
+      persistState();
+    }
+
+    function handleCustomerFieldChange() {
+      const nameInput = document.getElementById(`customer-name`);
+      const noteInput = document.getElementById(`customer-note`);
+      if (nameInput) appState.customerName = nameInput.value;
+      if (noteInput) appState.customerNote = noteInput.value;
+      renderCart();
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      appState.search = val;
+      renderCatalog();
+    }
+
+    function handleBrandChange(val) {
+      appState.brand = val;
+      renderCatalog();
+    }
+
+    function handleSortChange(val) {
+      appState.sort = val;
+      renderCatalog();
+    }
+
+    function handleUniverseChange(universe) {
+      appState.universe = universe;
+      document.querySelectorAll(`.filter-chip`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.universe === universe);
+      });
+      renderCatalog();
+    }
+
+    function resetCatalogFilters() {
+      appState.search = ``;
+      appState.brand = `all`;
+      appState.universe = `all`;
+      appState.sort = `catalog`;
+
+      const searchEl = document.getElementById(`search-input`);
+      const brandEl = document.getElementById(`brand-select`);
+      const sortEl = document.getElementById(`sort-select`);
+      if (searchEl) searchEl.value = ``;
+      if (brandEl) brandEl.value = `all`;
+      if (sortEl) sortEl.value = `catalog`;
+
+      document.querySelectorAll(`.filter-chip`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.universe === `all`);
+      });
+      renderCatalog();
+    }
+
+    function consultPerfume(perfumeId) {
+      const p = PERFUMES.find((item) => item.id === perfumeId);
+      if (!p) return;
+      const text = `Hola Boggi Perfumes, quiero consultar por: ${p.brand} ${p.name} (${p.detail}) — Precio al público ${formatARS(p.price)}. ¿Está disponible para entrega?`;
+      appState.lastConsultText = text;
+
+      const banner = document.getElementById(`consult-banner`);
+      const preview = document.getElementById(`consult-preview-text`);
+      const waLink = document.getElementById(`consult-wa-link`);
+      if (banner && preview && waLink) {
+        preview.textContent = text;
+        waLink.setAttribute(`href`, buildWhatsAppHref(text));
+        banner.classList.add(`is-visible`);
+        banner.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function closeConsultBanner() {
+      const banner = document.getElementById(`consult-banner`);
+      if (banner) banner.classList.remove(`is-visible`);
+    }
+
+    function showStatusMessage(targetId, text) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      el.textContent = text;
+      el.classList.add(`is-visible`);
+    }
+
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          /* fallback below */
+        }
+      }
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.setAttribute(`readonly`, `true`);
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand(`copy`);
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyOrderMessage() {
+      const msg = buildOrderWhatsAppMessage();
+      if (!msg) return;
+      const ok = await copyTextSafe(msg);
+      showStatusMessage(
+        `cart-status-msg`,
+        ok
+          ? `Mensaje del pedido copiado. Ya podés pegarlo en WhatsApp al +54 9 11 5868-2140.`
+          : `No se pudo copiar automáticamente; podés seleccionar el texto del recuadro superior.`
+      );
+    }
+
+    async function copyConsultMessage() {
+      if (!appState.lastConsultText) return;
+      const ok = await copyTextSafe(appState.lastConsultText);
+      const preview = document.getElementById(`consult-preview-text`);
+      if (preview && ok) {
+        preview.textContent = `${appState.lastConsultText} — (Copiado al portapapeles)`;
+      }
+    }
+
+    async function copyPhoneNumber() {
+      const ok = await copyTextSafe(`+54 9 11 5868-2140`);
+      showStatusMessage(
+        `footer-status-msg`,
+        ok ? `Número +54 9 11 5868-2140 copiado al portapapeles.` : `WhatsApp de contacto: +54 9 11 5868-2140`
+      );
+    }
+
+    function handleWhatsAppOrderClick() {
+      showStatusMessage(
+        `cart-status-msg`,
+        `Pedido generado con el detalle y total para WhatsApp (+54 9 11 5868-2140). Si tu navegador no abre la app, usá "Copiar mensaje del pedido".`
+      );
+    }
+
+    async function initApp() {
+      populateBrandFilter();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.cart && typeof saved.cart === `object`) appState.cart = saved.cart;
+            if (typeof saved.customerName === `string`) appState.customerName = saved.customerName;
+            if (typeof saved.customerNote === `string`) appState.customerNote = saved.customerNote;
+
+            const nameEl = document.getElementById(`customer-name`);
+            const noteEl = document.getElementById(`customer-note`);
+            if (nameEl) nameEl.value = appState.customerName;
+            if (noteEl) noteEl.value = appState.customerNote;
+          }
+        } catch (err) {
+          /* continue with fresh state */
+        }
+      }
+
+      renderCatalog();
+      renderCart();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
