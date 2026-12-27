@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boggi Perfumes — Catálogo General</title>
+  
+  <!-- Tipografía Moderna: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. PALETA NEGRO Y DORADO & CONFIGURACIÓN BASE
+       ========================================================================== */
+    :root {
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      
+      --color-bg-dark: #0A0B0E;
+      --color-card-bg: #13151C;
+      --color-card-hover: #1A1D26;
+      --color-header-bg: #070709;
+      
+      --color-gold-primary: #D4AF37;
+      --color-gold-light: #F3E5AB;
+      --color-gold-dark: #AA771C;
+      --color-gold-border: rgba(212, 175, 55, 0.35);
+      --color-gold-glow: rgba(212, 175, 55, 0.2);
+      
+      --color-text-main: #F3F4F6;
+      --color-text-muted: #9CA3AF;
+      
+      --gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+      --gold-button-gradient: linear-gradient(135deg, #D4AF37 0%, #C5A059 50%, #997A15 100%);
+      
+      --border-radius-lg: 14px;
+      --border-radius-md: 10px;
+      --border-radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--color-bg-dark);
+      color: var(--color-text-main);
+      line-height: 1.5;
+      padding-bottom: 90px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. ENCABEZADO Y MENÚ INICIAL CON LOGO
+       ========================================================================== */
+    .main-header {
+      background: var(--color-header-bg);
+      border-bottom: 1px solid var(--color-gold-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .header-top {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-logo-img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.25));
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--color-gold-light);
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .whatsapp-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(212, 175, 55, 0.08);
+      color: var(--color-gold-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      border: 1px solid var(--color-gold-border);
+      transition: all 0.25 ease;
+    }
+
+    .whatsapp-header-btn:hover {
+      background: var(--color-gold-primary);
+      color: #000000;
+      border-color: var(--color-gold-primary);
+      box-shadow: 0 0 12px var(--color-gold-glow);
+    }
+
+    .cart-trigger-btn {
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--color-gold-light);
+      border: 1px solid var(--color-gold-border);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.25s ease;
+    }
+
+    .cart-trigger-btn:hover {
+      border-color: var(--color-gold-primary);
+      background: rgba(212, 175, 55, 0.25);
+    }
+
+    .cart-count-badge {
+      background: var(--color-gold-primary);
+      color: #000000;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 10px;
+    }
+
+    .nav-bar {
+      background: #050507;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 0.6rem 1.25rem;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 450px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #111319;
+      border: 1px solid var(--color-gold-border);
+      color: var(--color-text-main);
+      padding: 0.55rem 1rem;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--color-gold-primary);
+      box-shadow: 0 0 10px var(--color-gold-glow);
+    }
+
+    /* ==========================================================================
+       3. BANNER INFORMATIVO
+       ========================================================================== */
+    .catalog-banner {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.08) 0%, rgba(170, 119, 28, 0.05) 100%);
+      border-bottom: 1px solid var(--color-gold-border);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.86rem;
+      color: var(--color-gold-light);
+    }
+
+    .banner-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .banner-container strong {
+      color: var(--color-gold-primary);
+    }
+
+    /* ==========================================================================
+       4. ESTÉTICTICA MEJORADA DE FILTROS Y SELECCIÓN POR FABRICANTE (SIN ICONOS)
+       ========================================================================== */
+    .filters-section {
+      max-width: 1240px;
+      margin: 1.5rem auto 0.5rem auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .filter-group-container {
+      background: #101218;
+      border: 1px solid var(--color-gold-border);
+      border-radius: var(--border-radius-lg);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .filter-subgroup {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-gold-primary);
+      white-space: nowrap;
+    }
+
+    /* Selector de Fabricante Estilizado */
+    .manufacturer-select-wrap {
+      position: relative;
+      min-width: 240px;
+    }
+
+    .manufacturer-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #181A22;
+      color: var(--color-gold-light);
+      border: 1px solid var(--color-gold-border);
+      padding: 0.55rem 2.5rem 0.55rem 1rem;
+      border-radius: var(--border-radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: var(--font-main);
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .manufacturer-select:focus, .manufacturer-select:hover {
+      border-color: var(--color-gold-primary);
+      box-shadow: 0 0 10px var(--color-gold-glow);
+    }
+
+    .manufacturer-select option {
+      background-color: #12141A;
+      color: #FFFFFF;
+      padding: 0.5rem;
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      width: 12px;
+      height: 12px;
+      border-right: 2px solid var(--color-gold-primary);
+      border-bottom: 2px solid var(--color-gold-primary);
+      transform: translateY(-70%) rotate(45deg);
+    }
+
+    /* Botones de Categoría (Sin Emojis, Texto Puro Elegante) */
+    .category-pills {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .filter-btn {
+      background: #161820;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--color-text-muted);
+      padding: 0.5rem 1.1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--color-gold-light);
+      border-color: var(--color-gold-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--gold-button-gradient);
+      color: #000000;
+      border-color: var(--color-gold-primary);
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.25);
+    }
+
+    /* ==========================================================================
+       5. TARJETAS DE PRODUCTO EN NEGRO Y DORADO
+       ========================================================================== */
+    .catalog-container {
+      max-width: 1240px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--color-card-bg);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--border-radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-gold-primary);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+    }
+
+    .product-image-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #0A0B0E;
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .product-image-wrap img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image-wrap img {
+      transform: scale(1.05);
+    }
+
+    .image-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-gold-primary);
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .image-placeholder svg {
+      width: 40px;
+      height: 40px;
+      stroke: var(--color-gold-primary);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 0.6rem;
+      left: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--color-gold-light);
+      background: rgba(10, 11, 14, 0.85);
+      border: 1px solid var(--color-gold-border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .product-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.3rem;
+      line-height: 1.3;
+    }
+
+    .brand-name {
+      font-size: 0.82rem;
+      color: var(--color-gold-primary);
+      margin-bottom: 1rem;
+    }
+
+    .price-box {
+      background: #0C0E13;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--border-radius-md);
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .price-public-label {
+      font-size: 0.7rem;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .public-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    /* Estilo Precio Precio Mayorista */
+    .wholesale-price {
+      font-size: 0.8rem; /* Tamaño inferior al precio actual */
+      color: var(--color-gold-light);
+      background-color: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--color-gold-border);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--border-radius-sm);
+      display: inline-block;
+      margin-top: 0.2rem;
+      width: fit-content;
+      font-weight: 500;
+    }
+
+    .wholesale-price strong {
+      color: var(--color-gold-primary);
+      font-weight: 700;
+    }
+
+    .add-cart-btn {
+      width: 100%;
+      min-height: 44px;
+      background: var(--gold-button-gradient);
+      color: #000000;
+      border: none;
+      border-radius: var(--border-radius-md);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+    }
+
+    .add-cart-btn:hover {
+      filter: brightness(1.15);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+    }
+
+    /* ==========================================================================
+       6. CARRITO DE COMPRAS INTERACTIVO (DRAWER MODAL)
+       ========================================================================== */
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .cart-overlay.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background: #0E1015;
+      border-left: 1px solid var(--color-gold-border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .cart-header {
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--color-gold-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #07080A;
+    }
+
+    .cart-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--color-gold-primary);
+      font-weight: 700;
+    }
+
+    .close-cart-btn {
+      background: none;
+      border: none;
+      color: var(--color-text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .close-cart-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .cart-body {
+      flex: 1;
+      padding: 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cart-item {
+      background: #14161F;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--border-radius-md);
+      padding: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.2rem;
+    }
+
+    .cart-item-price {
+      font-size: 0.85rem;
+      color: var(--color-gold-primary);
+      font-weight: 600;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #0A0B0E;
+      border: 1px solid var(--color-gold-border);
+      border-radius: 6px;
+      padding: 0.15rem;
+    }
+
+    .qty-btn {
+      background: none;
+      border: none;
+      color: var(--color-gold-light);
+      width: 26px;
+      height: 26px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0 0.4rem;
+    }
+
+    .cart-footer {
+      padding: 1.25rem;
+      border-top: 1px solid var(--color-gold-border);
+      background: #07080A;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .wholesale-notice-tag {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--color-gold-border);
+      color: var(--color-gold-light);
+      padding: 0.5rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .checkout-whatsapp-btn {
+      width: 100%;
+      min-height: 46px;
+      background: #25D366;
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: var(--border-radius-md);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
+    }
+
+    /* ==========================================================================
+       7. BARRA FLOTANTE SMARTPHONES & FOOTER NEGRO Y DORADO
+       ========================================================================== */
+    .mobile-sticky-bar {
+      display: none;
+    }
+
+    .main-footer {
+      background: #050507;
+      border-top: 1px solid var(--color-gold-border);
+      color: var(--color-text-muted);
+      padding: 3rem 1.25rem 2rem 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .footer-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-serif);
+      color: var(--color-gold-primary);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-gold-primary);
+    }
+
+    @media (max-width: 768px) {
+      .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-sticky-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #0B0D12;
+        border-top: 1px solid var(--color-gold-border);
+        padding: 0.75rem 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.8);
+        z-index: 999;
+      }
+
+      .mobile-cart-info {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mobile-cart-count {
+        font-size: 0.75rem;
+        color: var(--color-text-muted);
+      }
+
+      .mobile-cart-total {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--color-gold-primary);
+      }
+
+      .mobile-order-btn {
+        background: #25D366;
+        color: #FFFFFF;
+        border: none;
+        font-weight: 800;
+        font-size: 0.9rem;
+        padding: 0.75rem 1.2rem;
+        border-radius: var(--border-radius-md);
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        cursor: pointer;
+      }
+    }
+  
+    /* ==========================================================================
+       MODAL ZOOM DE IMAGEN (LIGHTBOX LUXURY)
+       ========================================================================== */
+    .product-image-wrap {
+      cursor: pointer;
+    }
+
+    .zoom-hint-badge {
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
+      background: rgba(10, 11, 14, 0.85);
+      border: 1px solid var(--color-gold-border);
+      color: var(--color-gold-light);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      opacity: 0.85;
+      z-index: 2;
+    }
+
+    .product-image-wrap:hover .zoom-hint-badge {
+      opacity: 1;
+      background: var(--color-gold-primary);
+      color: #000000;
+      border-color: var(--color-gold-primary);
+      box-shadow: 0 0 10px var(--color-gold-glow);
+    }
+
+    .image-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 6, 8, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .image-modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .image-modal-content {
+      background: #0E1017;
+      border: 1px solid var(--color-gold-border);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.2);
+      border-radius: var(--border-radius-lg);
+      width: 100%;
+      max-width: 650px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transform: scale(0.92);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .image-modal-overlay.open .image-modal-content {
+      transform: scale(1);
+    }
+
+    .image-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--color-gold-border);
+      color: var(--color-gold-light);
+      font-size: 1.5rem;
+      line-height: 1;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: all 0.2s ease;
+    }
+
+    .image-modal-close:hover {
+      background: var(--color-gold-primary);
+      color: #000000;
+      border-color: var(--color-gold-primary);
+      transform: rotate(90deg);
+    }
+
+    .image-modal-header {
+      padding: 1.25rem 1.5rem 0.75rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .image-modal-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-gold-primary);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--color-gold-border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 0.4rem;
+    }
+
+    .image-modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .image-modal-brand {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .image-modal-viewport {
+      width: 100%;
+      height: 340px;
+      background: #060709;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      user-select: none;
+    }
+
+    .image-modal-viewport.is-zoomed {
+      cursor: zoom-out;
+    }
+
+    .zoomable-img {
+      max-width: 85%;
+      max-height: 85%;
+      object-fit: contain;
+      transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+      transform-origin: center center;
+    }
+
+    .image-modal-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--color-gold-primary);
+      font-size: 0.9rem;
+    }
+
+    .image-modal-placeholder svg {
+      width: 60px;
+      height: 60px;
+      stroke: var(--color-gold-primary);
+    }
+
+    .image-modal-controls {
+      background: #0B0C12;
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .zoom-ctrl-btn {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--color-gold-border);
+      color: var(--color-gold-light);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .zoom-ctrl-btn.reset {
+      width: auto;
+      padding: 0 0.6rem;
+      font-size: 0.75rem;
+    }
+
+    .zoom-ctrl-btn:hover {
+      background: var(--color-gold-primary);
+      color: #000000;
+    }
+
+    .zoom-instruction {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-left: 0.5rem;
+    }
+
+    .image-modal-footer {
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #0A0C10;
+    }
+
+    .modal-price-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .modal-price-label {
+      font-size: 0.7rem;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .modal-public-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--color-gold-primary);
+    }
+
+    .modal-wholesale-price {
+      font-size: 0.78rem;
+      color: var(--color-gold-light);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--color-gold-border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .modal-add-cart-btn {
+      background: var(--gold-button-gradient);
+      color: #0A0B0E;
+      border: none;
+      border-radius: var(--border-radius-md);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.25rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-add-cart-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--color-gold-glow);
+    }
+
+    @media (max-width: 600px) {
+      .image-modal-viewport {
+        height: 250px;
+      }
+      .image-modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.85rem;
+      }
+      .modal-add-cart-btn {
+        width: 100%;
+        min-height: 44px;
+      }
+      .zoom-instruction {
+        display: none;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- 1. ENCABEZADO Y MENÚ INICIAL CON LOGO -->
+  <header class="main-header">
+    <div class="header-top">
+      <div class="brand-block">
+        <img src="logosimon.png" alt="Boggi Perfumes Logo" class="brand-logo-img">
+        <div class="brand-text-wrap">
+          <h1 class="brand-title">Boggi Perfumes</h1>
+          <span class="brand-subtitle">Perfumería · Decants & Perfumes Sellados</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a id="headerWhatsappLink" href="#" class="whatsapp-header-btn" target="_blank" rel="noopener">
+          WhatsApp: +54 9 11 5868-2140
+        </a>
+        <button class="cart-trigger-btn" id="cartTrigger">
+          Pedido
+          <span class="cart-count-badge" id="cartBadgeCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-bar">
+      <div class="nav-container">
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, nota o marca...">
+        </div>
+        <div style="font-size: 0.8rem; color: var(--color-gold-light); font-weight: 600;">46 Fragancias en Stock</div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 2. BANNER INFORMATIVO -->
+  <section class="catalog-banner">
+    <div class="banner-container">
+      <p><strong>Importante:</strong> <strong>Compras mayoristas a partir de 3 unidades.</strong>.</p>
+    </div>
+  </section>
+
+  <!-- 3. SECCIÓN DE FILTROS REFINADA (SIN ICONOS + FILTRO FABRICANTE ELEGANTE) -->
+  <section class="filters-section">
+    <div class="filter-group-container">
+      
+      <!-- Selector por Fabricante / Casa Perfumera -->
+      <div class="filter-subgroup">
+        <span class="filter-label">Fabricante / Marca:</span>
+        <div class="manufacturer-select-wrap">
+          <select id="manufacturerSelect" class="manufacturer-select">
+            <option value="all">Todos los Fabricantes (46)</option>
+            <option value="Armaf">Armaf</option>
+            <option value="Azzaro">Azzaro</option>
+            <option value="Lattafa">Lattafa</option>
+            <option value="Rasasi">Rasasi</option>
+            <option value="Afnan">Afnan</option>
+            <option value="French Avenue">French Avenue</option>
+            <option value="Al Haramain">Al Haramain</option>
+            <option value="Valentino">Valentino</option>
+            <option value="Dior">Dior</option>
+            <option value="Jean Paul Gaultier">Jean Paul Gaultier</option>
+            <option value="Xerjoff">Xerjoff</option>
+            <option value="Versace">Versace</option>
+            <option value="Carolina Herrera">Carolina Herrera</option>
+            <option value="Paco Rabanne">Paco Rabanne</option>
+            <option value="Emporio Armani">Emporio Armani</option>
+          </select>
+          <div class="select-arrow"></div>
+        </div>
+      </div>
+
+      <!-- Filtro por Tipo de Categoría (Sin Emojis) -->
+      <div class="filter-subgroup">
+        <span class="filter-label">Tipo:</span>
+        <div class="category-pills">
+          <button class="filter-btn active" data-category="all">Todas las fragancias</button>
+          <button class="filter-btn" data-category="designer">Diseñador</button>
+          <button class="filter-btn" data-category="arabe">Perfumería Árabe</button>
+          <button class="filter-btn" data-category="niche">Nicho</button>
+          <button class="filter-btn" data-category="decant">Decants (5ml / 10ml)</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. GRILLA DE PRODUCTOS -->
+  <main class="catalog-container">
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- 5. FOOTER EN NEGRO Y DORADO -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div>
+        <h4 class="footer-col-title">Boggi Perfumes</h4>
+        <p style="font-size: 0.88rem; line-height: 1.6;">Especialistas en perfumería fina, decants de prueba y frascos sellados de diseño, nicho y casas árabes exclusivas.</p>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Ventas & Pedidos</h4>
+        <ul class="footer-links">
+          <li><a id="footerWhatsappLink" href="#" target="_blank">WhatsApp Directo: +54 9 11 5868-2140</a></li>
+          <li><a href="#">Envíos a todo el país</a></li>
+          <li><a href="#">Ventas Mayoristas (Mín. 3 unid.)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Garantía y Autenticidad</h4>
+        <ul class="footer-links">
+          <li><a href="#">100% Productos Originales</a></li>
+          <li><a href="#">QR y Código Batch Verificables</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. BARRA FLOTANTE SMARTPHONES -->
+  <div class="mobile-sticky-bar">
+    <div class="mobile-cart-info">
+      <span class="mobile-cart-count" id="mobileCartCount">0 seleccionados</span>
+      <span class="mobile-cart-total" id="mobileCartTotal">$0</span>
+    </div>
+    <button class="mobile-order-btn" id="mobileOrderBtn">
+      Ver Pedido
+    </button>
+  </div>
+
+  <!-- 7. DRAWER CARRITO DE COMPRAS -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3 class="cart-title">Resumen de Pedido</h3>
+        <button class="close-cart-btn" id="closeCartBtn">&times;</button>
+      </div>
+      
+      <div class="cart-body" id="cartBody"></div>
+
+      <div class="cart-footer">
+        <div class="wholesale-notice-tag" id="wholesaleNoticeTag">
+          Agregá 3 o más unidades para acceder al <strong>Precio Mayorista</strong>.
+        </div>
+        <div class="cart-total-row">
+          <span>Total Estimado:</span>
+          <span id="cartTotalPrice">$0</span>
+        </div>
+        <a href="#" class="checkout-whatsapp-btn" id="sendOrderWhatsapp" target="_blank" rel="noopener">
+          Enviar Pedido por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- 8. MODAL ZOOM DE IMAGEN (LIGHTBOX LUXURY) -->
+  <div class="image-modal-overlay" id="imageModalOverlay">
+    <div class="image-modal-content">
+      <button class="image-modal-close" id="closeImageModalBtn" title="Cerrar">&times;</button>
+      
+      <div class="image-modal-header">
+        <span class="image-modal-badge" id="modalProductBadge">Decant</span>
+        <h3 class="image-modal-title" id="modalProductTitle">Título Fragancia</h3>
+        <p class="image-modal-brand" id="modalProductBrand">Marca / Casa</p>
+      </div>
+
+      <div class="image-modal-viewport" id="imageModalViewport">
+        <img id="modalProductImg" src="" alt="Vista ampliada" class="zoomable-img">
+        <div class="image-modal-placeholder" id="modalProductPlaceholder" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2z"/></svg>
+          <span id="modalPlaceholderBrand">Boggi Perfumes</span>
+        </div>
+      </div>
+
+      <div class="image-modal-controls">
+        <button class="zoom-ctrl-btn" id="zoomOutBtn" title="Reducir (−)">−</button>
+        <button class="zoom-ctrl-btn reset" id="zoomResetBtn" title="Tamaño original">100%</button>
+        <button class="zoom-ctrl-btn" id="zoomInBtn" title="Ampliar (+)">+</button>
+        <span class="zoom-instruction">Toca la imagen para hacer zoom</span>
+      </div>
+
+      <div class="image-modal-footer">
+        <div class="modal-price-box">
+          <span class="modal-price-label">Precio Público</span>
+          <span class="modal-public-price" id="modalPublicPrice">$0</span>
+          <span class="modal-wholesale-price" id="modalWholesalePrice">Mayorista: <strong>$0</strong></span>
+        </div>
+        <button class="modal-add-cart-btn" id="modalAddCartBtn">+ Agregar al Pedido</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- LÓGICA INTERACTIVA -->
+  <script>
+    const waNumber = '5491158682140';
+    const waBaseUrl = 'https://' + 'wa.me/' + waNumber;
+    
+    document.getElementById('headerWhatsappLink').href = waBaseUrl;
+    document.getElementById('footerWhatsappLink').href = waBaseUrl;
+
+    const products = [
+      { id: 1, title: "Odyssey MANDARIN SKY 10ML", brand: "Armaf · Limited Edition", category: "decant", badge: "Decant 10ml", price: 13000, wholesalePrice: 10500, image: "img/mandarin-sky-decants.jpeg" },
+      { id: 2, title: "AZZARO Homme EDT 10ML", brand: "Azzaro · Eau de Toilette", category: "decant", badge: "Decant 10ml", price: 26800, wholesalePrice: 21500, image: "img/AZZARO-TMW-EDT-INTENSE-decants.jpeg" },
+      { id: 3, title: "ASAD BOURBON 10ML", brand: "Lattafa · Edición Noche", category: "decant", badge: "Decant 10ml", price: 16000, wholesalePrice: 12800, image: "img/Lattafa-ASAD-BOURBON-decants.jpeg" },
+      { id: 4, title: "HAWAS ICE 10ML", brand: "Rasasi · Eau de Parfum", category: "decant", badge: "Decant 10ml", price: 15300, wholesalePrice: 12200, image: "img/HAWAS-ICE-decants.jpeg" },
+      { id: 5, title: "9PM EDP 10ML", brand: "Afnan · Eau de Parfum", category: "decant", badge: "Decant 10ml", price: 13600, wholesalePrice: 10800, image: "img/9PM-EDP-decants.jpeg" },
+      { id: 6, title: "HONOR AND GLORY 10ML", brand: "Lattafa · Eau de Parfum", category: "decant", badge: "Decant 10ml", price: 12000, wholesalePrice: 9600, image: "img/honor-and-glory-decants.jpeg" },
+      { id: 7, title: "Odyssey SPECTRA 10ML", brand: "Armaf · Limited Edition", category: "decant", badge: "Decant 10ml", price: 12500, wholesalePrice: 10000, image: "img/odyssey-spectra-decants.jpeg" },
+      { id: 8, title: "Odyssey MANDARIN SKY 5ML", brand: "Armaf · Limited Edition", category: "decant", badge: "Decant 5ml", price: 7000, wholesalePrice: 5600, image: "img/mandarin-sky-decants.jpeg" },
+      { id: 9, title: "AZZARO Homme EDT 5ML", brand: "Azzaro · Eau de Toilette", category: "decant", badge: "Decant 5ml", price: 14000, wholesalePrice: 11200, image: "img/AZZARO-TMW-EDT-INTENSE-decants.jpeg" },
+      { id: 10, title: "ASAD BOURBON 5ML", brand: "Lattafa · Edición Noche", category: "decant", badge: "Decant 5ml", price: 8500, wholesalePrice: 6800, image: "img/Lattafa-ASAD-BOURBON-decants.jpeg" },
+      { id: 11, title: "HAWAS ICE 5ML", brand: "Rasasi · Eau de Parfum", category: "decant", badge: "Decant 5ml", price: 8200, wholesalePrice: 6500, image: "img/HAWAS-ICE-decants.jpeg" },
+      { id: 12, title: "9PM EDP 5ML", brand: "Afnan · Eau de Parfum", category: "decant", badge: "Decant 5ml", price: 7400, wholesalePrice: 5900, image: "img/9PM-EDP-decants.jpeg" },
+      { id: 13, title: "HONOR AND GLORY 5ML", brand: "Lattafa · Eau de Parfum", category: "decant", badge: "Decant 5ml", price: 7800, wholesalePrice: 6200, image: "img/honor-and-glory-decants.jpeg" },
+      { id: 14, title: "Odyssey SPECTRA 5ML", brand: "Armaf · Limited Edition", category: "decant", badge: "Decant 5ml", price: 6800, wholesalePrice: 5400, image: "img/odyssey-spectra-decants.jpeg" },
+      { id: 15, title: "STRONGER WITH YOU INTENSELY 100ML", brand: "Emporio Armani · Diseñador", category: "designer", badge: "Diseñador", price: 219400, wholesalePrice: 183000, image: "img/stronger-with-you-intensly.png" },
+      { id: 16, title: "HAWAS ICE 100ML", brand: "Rasasi · Diseñador Árabe", category: "arabe", badge: "Árabe", price: 80000, wholesalePrice: 67000, image: "img/hawas-ice.png" },
+      { id: 17, title: "EROS EDT 100ML", brand: "Versace · Diseñador", category: "designer", badge: "Diseñador", price: 189500, wholesalePrice: 158000, image: "img/eros-edt.png" },
+      { id: 18, title: "EROS FLAME EDP 100ML", brand: "Versace · Diseñador", category: "designer", badge: "Diseñador", price: 193400, wholesalePrice: 161000, image: "img/eros-flame.png" },
+      { id: 19, title: "BAD BOY COBALT 100ML", brand: "Carolina Herrera · Diseñador", category: "designer", badge: "Diseñador", price: 214900, wholesalePrice: 179000, image: "img/bad-boy-cobalt.png" },
+      { id: 20, title: "ODYSSEY MANDARIN SKY ELIXIR", brand: "Armaf · Edición Limitada", category: "arabe", badge: "Árabe", price: 81100, wholesalePrice: 68000, image: "img/mandarin-sky-elixir.png" },
+      { id: 21, title: "ODYSSEY SPECTRA 100ML", brand: "Armaf · Eau de Parfum", category: "arabe", badge: "Árabe", price: 57200, wholesalePrice: 48000, image: "img/odyssey-spectra.png" },
+      { id: 22, title: "ASAD BOURBON 100ML", brand: "Lattafa · Eau de Parfum", category: "arabe", badge: "Árabe", price: 78500, wholesalePrice: 65000, image: "img/asad-bourbon.png" },
+      { id: 23, title: "THE KINGDOM 100ML", brand: "Lattafa · Eau de Parfum", category: "arabe", badge: "Árabe", price: 63700, wholesalePrice: 53000, image: "img/the-kingdom.png" },
+      { id: 24, title: "BADE'E AL OUD HONOR AND GLORY 100ML", brand: "Lattafa · Frasco Blanco/Dorado", category: "arabe", badge: "Árabe", price: 54800, wholesalePrice: 45000, image: "img/honor-and-glory.png" },
+      { id: 25, title: "HAWAS FIRE 100ML", brand: "Rasasi · Eau de Parfum", category: "arabe", badge: "Árabe", price: 85600, wholesalePrice: 71000, image: "img/hawas-fire.png" },
+      { id: 26, title: "LIQUID BRUN 100ML", brand: "French Avenue · Eau de Parfum", category: "arabe", badge: "Árabe", price: 83000, wholesalePrice: 69000, image: "img/liquid-brun.png" },
+      { id: 27, title: "9PM EDP 100ML", brand: "Afnan · Eau de Parfum", category: "arabe", badge: "Árabe", price: 64500, wholesalePrice: 53500, image: "img/9pm.png" },
+      { id: 28, title: "AMBER OUD GOLD 120ML", brand: "Al Haramain · Edición Dorada", category: "arabe", badge: "Árabe", price: 114700, wholesalePrice: 95000, image: "img/al-haramain-gold.png" },
+      { id: 29, title: "AMBER OUD AQUA DUBAI 100ML", brand: "Al Haramain · Edición Azul", category: "arabe", badge: "Árabe", price: 104700, wholesalePrice: 87000, image: "img/al-haramain-aqua-dubai.png" },
+      { id: 30, title: "AMBER OUD DUBAI NIGHT 100ML", brand: "Al Haramain · Edición Noche", category: "arabe", badge: "Árabe", price: 109500, wholesalePrice: 91000, image: "img/al-haramain-dubai-night.png" },
+      { id: 31, title: "MANDARIN SKY 100ML", brand: "Mandarin Sky · Limited Edition", category: "arabe", badge: "Árabe", price: 64000, wholesalePrice: 53000, image: "img/mandarin-sky.png" },
+      { id: 32, title: "9PM NIGHT OUT 100ML", brand: "Afnan · Edición Noche", category: "arabe", badge: "Árabe", price: 108700, wholesalePrice: 90000, image: "img/9pm-night-out.png" },
+      { id: 33, title: "BORN IN ROMA EDT 100ML", brand: "Valentino · Original QR/Batch", category: "designer", badge: "Diseñador", price: 248300, wholesalePrice: 207000, image: "img/valentino-born-in-roma-edt.png" },
+      { id: 34, title: "BORN IN ROMA INTENSE 100ML", brand: "Valentino · Eau de Parfum Intense", category: "designer", badge: "Diseñador", price: 300000, wholesalePrice: 252000, image: "img/valentino-born-in-roma-intense.png" },
+      { id: 35, title: "SAUVAGE EDT 100ML", brand: "Dior · Eau de Toilette", category: "designer", badge: "Diseñador", price: 248200, wholesalePrice: 206000, image: "img/dior-sauvage-edt.png" },
+      { id: 36, title: "SAUVAGE ELIXIR 100ML", brand: "Dior · Elixir", category: "designer", badge: "Diseñador", price: 447800, wholesalePrice: 375000, image: "img/dior-sauvage-elixir.png" },
+      { id: 37, title: "LE MALE ELIXIR 125ML", brand: "Jean Paul Gaultier · Edición Dorada", category: "designer", badge: "Diseñador", price: 250000, wholesalePrice: 208000, image: "img/jpg-le-male-elixir.png" },
+      { id: 38, title: "ERBA PURA 100ML", brand: "Xerjoff · Paño, QR y Código Batch", category: "niche", badge: "Nicho", price: 378300, wholesalePrice: 315000, image: "img/erba-pura.png" },
+      { id: 39, title: "LE MALE LE PARFUM 125ML", brand: "Jean Paul Gaultier · Parfum Intense", category: "designer", badge: "Diseñador", price: 174800, wholesalePrice: 145000, image: "img/le-male-le-parfum.png" },
+      { id: 40, title: "LE BEAU EDT 125ML", brand: "Jean Paul Gaultier · Eau de Toilette", category: "designer", badge: "Diseñador", price: 188500, wholesalePrice: 157000, image: "img/le-beau-edt.png" },
+      { id: 41, title: "SCANDAL LE PARFUM 100ML", brand: "Jean Paul Gaultier · Frasco Negro", category: "designer", badge: "Diseñador", price: 219200, wholesalePrice: 182000, image: "img/scandal-le-parfum.png" },
+      { id: 42, title: "SCANDAL EDT 100ML", brand: "Jean Paul Gaultier · Frasco Transparente", category: "designer", badge: "Diseñador", price: 203600, wholesalePrice: 169000, image: "img/scandal-edt.png" },
+      { id: 43, title: "INVICTUS VICTORY ELIXIR", brand: "Paco Rabanne · Parfum Intense", category: "designer", badge: "Diseñador", price: 238700, wholesalePrice: 198000, image: "img/invictus-victory-elixir.png" },
+      { id: 44, title: "PHANTOM PARFUM", brand: "Paco Rabanne · Edición Negra", category: "designer", badge: "Diseñador", price: 202300, wholesalePrice: 168000, image: "img/phantom-parfum.png" },
+      { id: 45, title: "ONE MILLION", brand: "Paco Rabanne · Eau de Toilette", category: "designer", badge: "Diseñador", price: 169300, wholesalePrice: 141000, image: "img/onemillion.png" },
+      { id: 46, title: "STRONGER WITH YOU 100ML", brand: "Emporio Armani · Eau de Toilette", category: "designer", badge: "Diseñador", price: 189600, wholesalePrice: 158000, image: "img/stronger-with-you.png" }
+    ];
+
+    let cart = [];
+    let currentCategory = 'all';
+    let currentManufacturer = 'all';
+    let searchQuery = '';
+
+    const formatMoney = (amount) => '$' + amount.toLocaleString('es-AR');
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+
+      const filtered = products.filter(item => {
+        const matchesCategory = (currentCategory === 'all') || (item.category === currentCategory);
+        const matchesManufacturer = (currentManufacturer === 'all') || item.brand.toLowerCase().includes(currentManufacturer.toLowerCase()) || item.title.toLowerCase().includes(currentManufacturer.toLowerCase());
+        const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              item.brand.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesManufacturer && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-gold-light);">No se encontraron fragancias para la selección realizada.</div>';
+        return;
+      }
+
+      filtered.forEach(product => {
+        const card = document.createElement('article');
+        card.className = 'product-card';
+
+        const imageHTML = `
+          <div class="product-image-wrap" onclick="openImageModal(${product.id})" title="Haz clic para ampliar la imagen">
+            <span class="card-badge">${product.badge}</span>
+            <span class="zoom-hint-badge">🔍 Ampliar</span>
+            <img src="${product.image}" alt="${product.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="image-placeholder" style="display:none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2z"/></svg>
+              <span>${product.brand.split('·')[0]}</span>
+            </div>
+          </div>
+        `;
+
+        card.innerHTML = `
+          ${imageHTML}
+          <div>
+            <h3 class="product-title">${product.title}</h3>
+            <p class="brand-name">${product.brand}</p>
+          </div>
+          <div>
+            <div class="price-box">
+              <span class="price-public-label">Precio Público</span>
+              <span class="public-price">${formatMoney(product.price)}</span>
+              <span class="wholesale-price">Precio Mayorista: <strong>${formatMoney(product.wholesalePrice)}</strong></span>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart(${product.id})">+ Agregar al Pedido</button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function addToCart(productId) {
+      const item = products.find(p => p.id === productId);
+      const existing = cart.find(c => c.id === productId);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+
+      updateCartUI();
+    }
+
+    function updateQty(productId, delta) {
+      const index = cart.findIndex(c => c.id === productId);
+      if (index !== -1) {
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) {
+          cart.splice(index, 1);
+        }
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const cartBody = document.getElementById('cartBody');
+      const cartBadgeCount = document.getElementById('cartBadgeCount');
+      const mobileCartCount = document.getElementById('mobileCartCount');
+      const mobileCartTotal = document.getElementById('mobileCartTotal');
+      const cartTotalPrice = document.getElementById('cartTotalPrice');
+      const wholesaleNoticeTag = document.getElementById('wholesaleNoticeTag');
+      const btnWhatsapp = document.getElementById('sendOrderWhatsapp');
+
+      const totalUnits = cart.reduce((sum, item) => sum + item.qty, 0);
+      const isWholesale = totalUnits >= 3;
+
+      cartBadgeCount.textContent = totalUnits;
+      mobileCartCount.textContent = `${totalUnits} seleccionados`;
+
+      if (isWholesale) {
+        wholesaleNoticeTag.style.background = 'rgba(212, 175, 55, 0.25)';
+        wholesaleNoticeTag.style.borderColor = 'var(--color-gold-primary)';
+        wholesaleNoticeTag.innerHTML = '✨ ¡Genial! Se ha activado la tarifa de <strong>Precio Mayorista</strong> en tu pedido.';
+      } else {
+        wholesaleNoticeTag.style.background = 'rgba(212, 175, 55, 0.1)';
+        wholesaleNoticeTag.style.borderColor = 'var(--color-gold-border)';
+        wholesaleNoticeTag.innerHTML = 'Agregá 3 o más unidades para acceder al <strong>Precio Mayorista</strong>.';
+      }
+
+      let totalPrice = 0;
+      cartBody.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartBody.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--color-text-muted);">Tu lista de pedido está vacía.</div>';
+      } else {
+        cart.forEach(item => {
+          const itemPrice = isWholesale ? item.wholesalePrice : item.price;
+          const subtotal = itemPrice * item.qty;
+          totalPrice += subtotal;
+
+          const itemEl = document.createElement('div');
+          itemEl.className = 'cart-item';
+          itemEl.innerHTML = `
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-price">${formatMoney(itemPrice)} c/u</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+              <span class="qty-num">${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
+          `;
+          cartBody.appendChild(itemEl);
+        });
+      }
+
+      cartTotalPrice.textContent = formatMoney(totalPrice);
+      mobileCartTotal.textContent = formatMoney(totalPrice);
+
+      if (cart.length > 0) {
+        let msg = `Hola Boggi Perfumes, quisiera coordinar el siguiente pedido:
+
+`;
+        cart.forEach(i => {
+          const p = isWholesale ? i.wholesalePrice : i.price;
+          msg += `• *${i.title}* x${i.qty} (${formatMoney(p)} c/u)
+`;
+        });
+        msg += `
+*Total estimado (${isWholesale ? 'Mayorista' : 'Público'}): ${formatMoney(totalPrice)}*`;
+        msg += `
+*Unidades totales:* ${totalUnits}`;
+        btnWhatsapp.href = waBaseUrl + '?text=' + encodeURIComponent(msg);
+      } else {
+        btnWhatsapp.href = waBaseUrl;
+      }
+    }
+
+    // Event Listeners para Filtros
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        currentCategory = e.target.getAttribute('data-category');
+        renderProducts();
+      });
+    });
+
+    document.getElementById('manufacturerSelect').addEventListener('change', (e) => {
+      currentManufacturer = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    // Modal Carrito
+    const overlay = document.getElementById('cartOverlay');
+    const openCart = () => overlay.classList.add('open');
+    const closeCart = () => overlay.classList.remove('open');
+
+    document.getElementById('cartTrigger').addEventListener('click', openCart);
+    document.getElementById('mobileOrderBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCart(); });
+
+    
+    // ==========================================================================
+    // LÓGICA DEL MODAL DE ZOOM DE IMAGEN (LIGHTBOX)
+    // ==========================================================================
+    let currentZoom = 1;
+    let activeZoomProductId = null;
+    const imgModalOverlay = document.getElementById('imageModalOverlay');
+    const modalImg = document.getElementById('modalProductImg');
+    const modalPlaceholder = document.getElementById('modalProductPlaceholder');
+    const imgViewport = document.getElementById('imageModalViewport');
+
+    function updateZoom(newScale) {
+      currentZoom = Math.min(Math.max(newScale, 1), 3);
+      modalImg.style.transform = `scale(${currentZoom})`;
+      if (currentZoom > 1) {
+        imgViewport.classList.add('is-zoomed');
+      } else {
+        imgViewport.classList.remove('is-zoomed');
+      }
+    }
+
+    function openImageModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      activeZoomProductId = productId;
+      document.getElementById('modalProductBadge').textContent = product.badge;
+      document.getElementById('modalProductTitle').textContent = product.title;
+      document.getElementById('modalProductBrand').textContent = product.brand;
+      document.getElementById('modalPublicPrice').textContent = formatMoney(product.price);
+      document.getElementById('modalWholesalePrice').innerHTML = `Precio Mayorista: <strong>${formatMoney(product.wholesalePrice)}</strong>`;
+      document.getElementById('modalPlaceholderBrand').textContent = product.brand.split('·')[0];
+
+      // Reset image state
+      modalImg.style.display = 'block';
+      modalPlaceholder.style.display = 'none';
+      modalImg.src = product.image;
+      
+      modalImg.onerror = function() {
+        modalImg.style.display = 'none';
+        modalPlaceholder.style.display = 'flex';
+      };
+
+      updateZoom(1);
+
+      document.getElementById('modalAddCartBtn').onclick = function() {
+        addToCart(productId);
+        closeImageModal();
+      };
+
+      imgModalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeImageModal() {
+      imgModalOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+      updateZoom(1);
+    }
+
+    document.getElementById('closeImageModalBtn').addEventListener('click', closeImageModal);
+    imgModalOverlay.addEventListener('click', function(e) {
+      if (e.target === imgModalOverlay) closeImageModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && imgModalOverlay.classList.contains('open')) {
+        closeImageModal();
+      }
+    });
+
+    imgViewport.addEventListener('click', function(e) {
+      if (e.target.tagName === 'BUTTON' || e.target.classList.contains('zoom-ctrl-btn')) return;
+      if (currentZoom === 1) {
+        updateZoom(2);
+      } else {
+        updateZoom(1);
+      }
+    });
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => updateZoom(currentZoom + 0.35));
+    document.getElementById('zoomOutBtn').addEventListener('click', () => updateZoom(currentZoom - 0.35));
+    document.getElementById('zoomResetBtn').addEventListener('click', () => updateZoom(1));
+
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
